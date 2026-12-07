@@ -1,0 +1,1619 @@
+/* =============================================================================
+   HIKARI ACADEMY — Sistema de Lecciones Interactivas (Lesson.css)
+   Fase 3: Estilos responsivos, coloridos, gamificados y accesibles (Hangul & Hiragana)
+   ============================================================================= */
+
+:root,
+.ac-lesson-root {
+  --ac-red: #ba1c1c;
+  --ac-red-dark: #881313;
+  --ac-ink: #0f172a;
+  --ac-muted: #475569;
+  --ac-subtle: #64748b;
+  --ac-paper: #f8fafc;
+  --ac-paper-2: #f1f5f9;
+  --ac-paper-card: #ffffff;
+  --ac-radius: 22px;
+  --ac-primary: #ba1c1c;
+  --ac-accent-gold: #d97706;
+  --ac-accent-teal: #0d9488;
+  --ac-accent-indigo: #1e3a8a;
+  --ac-accent-coral: #e11d48;
+  --ac-accent-plum: #7c3aed;
+  --ac-border: #e2e8f0;
+  --ac-shadow-card: 0 18px 40px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.03);
+}
+
+.ac-lesson-root {
+  min-height: 100vh;
+  width: 100%;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(186, 28, 28, 0.06), transparent 42%),
+    radial-gradient(circle at 88% 15%, rgba(217, 119, 6, 0.06), transparent 40%),
+    #f8fafc;
+  color: var(--ac-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.ac-lesson-root--kr {
+  --ac-primary: #ba1c1c;
+  --ac-red: #ba1c1c;
+  --ac-red-dark: #881313;
+}
+
+.ac-lesson-root--jp {
+  --ac-primary: #dc2626;
+  --ac-red: #dc2626;
+  --ac-red-dark: #991b1b;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(220, 38, 38, 0.06), transparent 42%),
+    radial-gradient(circle at 88% 15%, rgba(13, 148, 136, 0.06), transparent 40%),
+    #f8fafc;
+}
+
+.ac-lesson-root::before {
+  display: none;
+}
+
+.ac-lesson-root > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* -----------------------------------------------------------------------------
+   Header de la Lección (Limpio & Moderno)
+   ----------------------------------------------------------------------------- */
+.ac-lesson-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--ac-border);
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+  padding: 0.75rem clamp(1rem, 4vw, 2.5rem);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ac-lesson-exit-btn {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  font: 700 0.84rem inherit;
+  color: #334155;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+.ac-lesson-exit-btn:hover {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+  transform: translateY(-1px);
+}
+
+.ac-lesson-progress-wrap {
+  flex: 1;
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ac-lesson-stage-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.ac-lesson-progress-track {
+  height: 8px;
+  background: #e2e8f0;
+  border: none;
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.ac-lesson-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--ac-primary), #f97316);
+  border-radius: 999px;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ac-lesson-badge-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* -----------------------------------------------------------------------------
+   Contenedor Principal de la Lección
+   ----------------------------------------------------------------------------- */
+.ac-lesson-main {
+  flex: 1;
+  max-width: 860px;
+  width: 100%;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 2.8rem) clamp(1rem, 3vw, 2rem) 5.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+/* -----------------------------------------------------------------------------
+   Etapa A: Introducción (Diseño Editorial Moderno)
+   ----------------------------------------------------------------------------- */
+.ac-intro-card {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 24px;
+  box-shadow: var(--ac-shadow-card);
+  padding: clamp(1.6rem, 4vw, 2.8rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  animation: acFadeInUp 0.4s ease-out;
+}
+
+.ac-intro-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ac-intro-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.34rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.ac-intro-pill--primary {
+  background: rgba(186, 28, 28, 0.09);
+  color: #ba1c1c;
+  border: 1px solid rgba(186, 28, 28, 0.18);
+}
+
+.ac-intro-pill--neutral {
+  background: #f8fafc;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+
+.ac-intro-pill--time {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.ac-intro-pill--accent {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.ac-intro-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+.ac-spinner-mini {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border: 2px solid #e2e8f0;
+  border-top-color: var(--ac-primary);
+  border-radius: 50%;
+  animation: hikariSpin 0.8s linear infinite;
+}
+
+.ac-prev-progress-banner {
+  border-radius: 14px;
+  padding: 0.72rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-size: 0.86rem;
+  color: #1e293b;
+}
+
+.ac-prev-progress-banner.is-completed {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+.ac-prev-progress-banner.is-active {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+}
+
+.ac-prev-progress-left {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.ac-prev-progress-icon {
+  font-size: 1.1rem;
+}
+
+.ac-prev-attempt-badge {
+  color: #475569;
+  font-weight: 700;
+  font-size: 0.76rem;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+}
+
+.ac-intro-heading-block {
+  margin-top: 0.2rem;
+}
+
+.ac-intro-title {
+  font-weight: 900;
+  font-size: clamp(1.85rem, 4.2vw, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #0f172a;
+  margin: 0;
+}
+
+.ac-intro-objective {
+  background: linear-gradient(135deg, #fff5f5 0%, #fffbeb 100%);
+  border: 1px solid rgba(186, 28, 28, 0.16);
+  border-left: 4px solid var(--ac-primary);
+  border-radius: 16px;
+  padding: 1.15rem 1.35rem;
+}
+
+.ac-intro-objective-label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ac-primary);
+  margin: 0 0 0.4rem;
+}
+
+.ac-intro-obj-icon {
+  font-size: 1rem;
+}
+
+.ac-intro-objective-text {
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #1e293b;
+  margin: 0;
+}
+
+.ac-intro-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ac-intro-headline {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+.ac-intro-lead {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #475569;
+  margin: 0 0 0.35rem;
+}
+
+.ac-intro-keypoints {
+  list-style: none;
+  padding: 0;
+  margin: 0.4rem 0 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ac-intro-keypoints li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: #1e293b;
+  background: #f8fafc;
+  padding: 0.85rem 1.1rem;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.ac-intro-keypoints li:hover {
+  transform: translateY(-1px);
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.ac-keypoint-num {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: rgba(186, 28, 28, 0.1);
+  color: var(--ac-primary);
+  font-size: 0.74rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.ac-keypoint-text {
+  flex: 1;
+}
+
+.ac-intro-tip {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-left: 4px solid #d97706;
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  margin-top: 0.4rem;
+}
+
+.ac-intro-tip-head {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #b45309;
+  margin-bottom: 0.35rem;
+}
+
+.ac-intro-tip-text {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: #78350f;
+  margin: 0;
+}
+
+.ac-intro-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 0.5rem;
+  border-top: 1px solid #f1f5f9;
+}
+
+.ac-lesson-start-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: linear-gradient(135deg, #ba1c1c 0%, #991b1b 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 0.85rem 1.85rem;
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(186, 28, 28, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  font-family: inherit;
+}
+
+.ac-lesson-start-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(186, 28, 28, 0.36);
+  filter: brightness(1.05);
+}
+
+.ac-lesson-start-btn:active {
+  transform: translateY(0);
+}
+
+.ac-btn-arrow {
+  transition: transform 0.2s ease;
+}
+
+.ac-lesson-start-btn:hover .ac-btn-arrow {
+  transform: translateX(3px);
+}
+
+/* -----------------------------------------------------------------------------
+   Etapa B: Explicación Educativa
+   ----------------------------------------------------------------------------- */
+.ac-explain-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  animation: acFadeInUp 0.4s ease-out;
+}
+
+.ac-explain-header {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 22px;
+  padding: clamp(1.3rem, 3vw, 2rem) clamp(1.3rem, 3.5vw, 2.2rem);
+  box-shadow: var(--ac-shadow-card);
+}
+
+.ac-explain-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(186, 28, 28, 0.08);
+  color: #ba1c1c;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.65rem;
+}
+
+.ac-explain-header h2 {
+  font-weight: 900;
+  font-size: clamp(1.45rem, 3.4vw, 2.1rem);
+  letter-spacing: -0.025em;
+  color: #0f172a;
+  margin: 0 0 0.4rem;
+  line-height: 1.2;
+}
+
+.ac-explain-summary {
+  line-height: 1.6;
+  color: #475569;
+  font-size: 0.98rem;
+  margin: 0;
+}
+
+.ac-explain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr));
+  gap: 1.2rem;
+}
+
+/* Tarjetas individuales de caracteres con acentos de color dinámicos */
+.ac-explain-card {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 20px;
+  padding: 1.35rem;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.ac-explain-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--card-accent, var(--ac-primary));
+}
+
+.ac-explain-card:nth-child(1) { --card-accent: #ba1c1c; }
+.ac-explain-card:nth-child(2) { --card-accent: #0d9488; }
+.ac-explain-card:nth-child(3) { --card-accent: #ea580c; }
+.ac-explain-card:nth-child(4) { --card-accent: #1e3a8a; }
+.ac-explain-card:nth-child(5) { --card-accent: #7c3aed; }
+.ac-explain-card:nth-child(6) { --card-accent: #d97706; }
+
+.ac-explain-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px rgba(15, 23, 42, 0.09);
+}
+
+.ac-explain-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 0.75rem;
+  gap: 0.75rem;
+}
+
+.ac-explain-glyph-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.ac-explain-glyph {
+  font: 900 clamp(2.6rem, 5vw, 3.2rem)/1 var(--font-asian);
+  color: var(--card-accent, var(--ac-primary));
+}
+
+.ac-explain-roman {
+  font-weight: 800;
+  font-size: 0.95rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 0.28rem 0.8rem;
+  border-radius: 999px;
+  color: #0f172a;
+}
+
+.ac-audio-btn {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+  transition: transform 0.15s, background 0.15s, color 0.15s, border-color 0.15s;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+
+.ac-audio-btn--sm {
+  width: 32px;
+  height: 32px;
+  font-size: 0.85rem;
+}
+
+.ac-audio-btn:hover {
+  background: var(--card-accent, var(--ac-primary));
+  border-color: var(--card-accent, var(--ac-primary));
+  color: #ffffff;
+  transform: scale(1.07);
+}
+
+.ac-audio-btn:active {
+  transform: scale(0.95);
+}
+
+.ac-audio-btn.is-playing {
+  background: var(--card-accent, var(--ac-primary));
+  border-color: var(--card-accent, var(--ac-primary));
+  color: #ffffff;
+  transform: scale(1.1);
+  box-shadow: 0 0 0 4px rgba(186, 28, 28, 0.2);
+  animation: acPulseAudio 0.9s infinite alternate ease-in-out;
+}
+
+@keyframes acPulseAudio {
+  0% { transform: scale(1.06); box-shadow: 0 0 0 3px rgba(186, 28, 28, 0.22); }
+  100% { transform: scale(1.12); box-shadow: 0 0 0 7px rgba(186, 28, 28, 0.08); }
+}
+
+.ac-explain-sound {
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: #1e293b;
+  margin: 0;
+}
+
+.ac-explain-mnemonic {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 12px;
+  padding: 0.65rem 0.85rem;
+  line-height: 1.48;
+  color: #78350f;
+}
+
+.ac-mnemonic-icon {
+  flex-shrink: 0;
+}
+
+.ac-explain-example {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.ac-explain-example-left {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.ac-explain-example-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ac-example-word {
+  font: 800 1.25rem var(--font-asian);
+  color: var(--card-accent, var(--ac-primary));
+}
+
+.ac-example-roman {
+  font-size: 0.82rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.ac-example-trans {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+/* Banner cultural moderno */
+.ac-cultural-banner {
+  background: linear-gradient(135deg, #fffbeb 0%, #fff7ed 100%);
+  color: #1e293b;
+  border: 1px solid #fed7aa;
+  border-left: 4px solid #d97706;
+  border-radius: 18px;
+  padding: 1.2rem 1.4rem;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  box-shadow: 0 6px 20px rgba(217, 119, 6, 0.06);
+}
+
+.ac-lesson-root--jp .ac-cultural-banner {
+  background: linear-gradient(135deg, #eff6ff 0%, #f0fdfa 100%);
+  border-color: #bae6fd;
+  border-left-color: #0284c7;
+}
+
+.ac-cultural-icon-box {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(217, 119, 6, 0.12);
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+.ac-lesson-root--jp .ac-cultural-icon-box {
+  background: rgba(2, 132, 199, 0.12);
+}
+
+.ac-cultural-content h3 {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #92400e;
+  margin: 0 0 0.3rem;
+}
+
+.ac-lesson-root--jp .ac-cultural-content h3 {
+  color: #0369a1;
+}
+
+.ac-cultural-content p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #475569;
+  margin: 0;
+}
+
+/* Footer de navegación de explicación */
+.ac-explain-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.8rem;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.ac-explain-back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: #ffffff;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 0.8rem 1.45rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.ac-explain-back-btn:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+/* -----------------------------------------------------------------------------
+   Etapa C: Tarjetas Interactivas (Flashcards 3D)
+   ----------------------------------------------------------------------------- */
+.ac-flashcards-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.8rem;
+  animation: acFadeInUp 0.4s ease-out;
+}
+
+.ac-flashcards-controls-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 520px;
+}
+
+.ac-card-counter {
+  font: 800 0.9rem var(--font-main);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #5a4b43;
+  background: #ffffff;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  border: 2px solid var(--ac-border);
+}
+
+.ac-card-container-3d {
+  width: 100%;
+  max-width: 520px;
+  height: 380px;
+  perspective: 1100px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ac-card-container-3d:focus-visible .ac-card-inner {
+  outline: 4px solid var(--ac-primary);
+  outline-offset: 6px;
+  border-radius: 28px;
+}
+
+.ac-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 28px;
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-style: preserve-3d;
+}
+
+.ac-card-container-3d.is-flipped .ac-card-inner {
+  transform: rotateY(180deg);
+}
+
+.ac-card-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 24px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.8rem;
+  box-shadow: var(--ac-shadow-card);
+}
+
+.ac-card-face--front {
+  background: #ffffff;
+}
+
+.ac-card-face--back {
+  background: #fffdfb;
+  transform: rotateY(180deg);
+  border-color: rgba(186, 28, 28, 0.25);
+  box-shadow: 0 20px 45px rgba(186, 28, 28, 0.12), 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.ac-face-tag {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ac-card-big-char {
+  font: 900 clamp(5.5rem, 15vw, 8rem)/1 var(--font-asian);
+  text-align: center;
+  color: var(--ac-primary);
+  margin: auto 0;
+  text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.10);
+}
+
+.ac-card-hint {
+  text-align: center;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #7b6b5e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: #faf6ee;
+  padding: 0.5rem;
+  border-radius: 12px;
+}
+
+.ac-back-info {
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  text-align: center;
+}
+
+.ac-back-roman {
+  font: 900 3.2rem/1 var(--font-main);
+  color: var(--ac-ink);
+}
+
+.ac-back-sound {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #5a4b43;
+}
+
+.ac-back-example {
+  background: #faf6ee;
+  border: 2px solid var(--ac-border);
+  border-radius: 16px;
+  padding: 0.85rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  width: 100%;
+}
+
+.ac-back-example-kr {
+  font: 800 1.6rem var(--font-asian);
+  color: var(--ac-primary);
+}
+
+.ac-back-example-meaning {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ac-ink);
+}
+
+.ac-flashcards-nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 520px;
+  justify-content: space-between;
+}
+
+.ac-nav-btn {
+  background: #ffffff;
+  border: 2px solid var(--ac-border);
+  border-radius: 999px;
+  padding: 0.65rem 1.3rem;
+  font: 700 0.9rem var(--font-main);
+  color: var(--ac-ink);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 3px 3px 0 var(--ac-border);
+}
+
+.ac-nav-btn:hover:not(:disabled) {
+  background: #faf6ee;
+  transform: translateY(-1px);
+}
+
+.ac-nav-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* -----------------------------------------------------------------------------
+   Etapa D: Ejercicios Interactivos
+   ----------------------------------------------------------------------------- */
+.ac-exercise-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  animation: acFadeInUp 0.35s ease-out;
+}
+
+.ac-exercise-card {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: var(--ac-radius);
+  box-shadow: var(--ac-shadow-card);
+  padding: clamp(1.5rem, 4vw, 2.4rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.ac-exercise-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ac-exercise-type-badge {
+  font: 800 0.75rem var(--font-main);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  background: var(--ac-accent-indigo);
+  color: #ffffff;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 var(--ac-border);
+}
+
+.ac-exercise-prompt {
+  font: 800 clamp(1.25rem, 3.2vw, 1.55rem) var(--font-main);
+  color: var(--ac-ink);
+  line-height: 1.4;
+}
+
+.ac-exercise-target-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 0.4rem 0;
+}
+
+.ac-exercise-target-char {
+  font: 900 clamp(4.8rem, 12vw, 6.8rem)/1 var(--font-asian);
+  color: var(--ac-primary);
+  text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.10);
+}
+
+.ac-exercise-target-roman {
+  font: 900 3.8rem/1 var(--font-main);
+  color: var(--ac-accent-indigo);
+}
+
+/* 1. Opciones Múltiples */
+.ac-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.1rem;
+}
+
+.ac-option-btn {
+  background: #ffffff;
+  border: 3px solid var(--ac-border);
+  border-radius: 20px;
+  padding: 1.15rem 1.3rem;
+  font: 800 clamp(1.2rem, 3vw, 1.65rem) var(--font-asian);
+  color: var(--ac-ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 4px 4px 0 var(--ac-border);
+  transition: all 0.2s cubic-bezier(0.2, 0, 0.1, 1);
+  min-height: 66px;
+}
+
+.ac-option-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 6px 6px 0 var(--ac-border);
+  background: #fffbf2;
+}
+
+.ac-option-btn.is-selected {
+  background: var(--ac-primary);
+  color: #ffffff;
+  border-color: var(--ac-border);
+  box-shadow: 4px 4px 0 var(--ac-border);
+  transform: translateY(-2px);
+}
+
+.ac-option-key-badge {
+  font: 800 0.78rem var(--font-main);
+  background: #faf6ee;
+  border: 2px solid currentColor;
+  border-radius: 8px;
+  padding: 0.2rem 0.5rem;
+  color: inherit;
+}
+
+/* 2. Ejercicio de Emparejar (Matching) */
+.ac-matching-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-top: 0.5rem;
+}
+
+.ac-match-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.ac-match-btn {
+  background: #ffffff;
+  border: 3px solid var(--ac-border);
+  border-radius: 18px;
+  padding: 0.95rem 1.1rem;
+  font: 800 1.55rem var(--font-asian);
+  color: var(--ac-ink);
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--ac-border);
+  transition: all 0.2s ease;
+  min-height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ac-match-col:first-child .ac-match-btn {
+  color: var(--ac-primary);
+  background: #fffdf9;
+}
+
+.ac-match-col:last-child .ac-match-btn {
+  color: var(--ac-accent-indigo);
+  background: #f7f9fc;
+}
+
+.ac-match-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 6px 6px 0 var(--ac-border);
+}
+
+.ac-match-btn.is-selected {
+  background: #ffe382 !important;
+  color: #1c1514 !important;
+  border-color: var(--ac-border);
+  box-shadow: 5px 5px 0 var(--ac-border);
+  transform: translateY(-2px);
+}
+
+.ac-match-btn.is-matched {
+  background: #d8f3dc !important;
+  color: #1b4332 !important;
+  border-color: #2d6a4f !important;
+  opacity: 0.85;
+  cursor: default;
+  transform: none;
+  box-shadow: 2px 2px 0 #2d6a4f;
+}
+
+.ac-match-btn.is-error {
+  background: #e63946 !important;
+  color: #ffffff !important;
+  animation: acShake 0.4s ease;
+}
+
+/* 3. Completar Espacio en Blanco (Fill Blank) */
+.ac-fill-blank-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+  margin: 0.5rem 0;
+}
+
+.ac-fill-word-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background: #faf6ee;
+  border: 3px solid var(--ac-border);
+  border-radius: 22px;
+  padding: 1.6rem 2.6rem;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.04);
+}
+
+.ac-slot-char {
+  font: 900 clamp(3.5rem, 8vw, 5rem)/1 var(--font-asian);
+  color: var(--ac-ink);
+}
+
+.ac-slot-empty {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 76px;
+  height: 84px;
+  border: 3px dashed var(--ac-primary);
+  background: rgba(193, 18, 31, 0.08);
+  border-radius: 18px;
+  font: 900 3.3rem/1 var(--font-asian);
+  color: var(--ac-primary);
+}
+
+.ac-slot-empty.is-filled {
+  border-style: solid;
+  background: #ffffff;
+  border-color: var(--ac-border);
+  color: var(--ac-primary);
+}
+
+.ac-fill-meaning {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #5a4b43;
+}
+
+/* -----------------------------------------------------------------------------
+   Etapa E: Retroalimentación Inmediata
+   ----------------------------------------------------------------------------- */
+.ac-feedback-banner {
+  border: 3px solid var(--ac-border);
+  border-radius: 22px;
+  padding: 1.3rem 1.6rem;
+  box-shadow: 6px 6px 0 var(--ac-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  animation: acFadeInUp 0.3s cubic-bezier(0.2, 0, 0.1, 1);
+}
+
+.ac-feedback-banner--correct {
+  border-color: #2b7a4b;
+  background: #f0fdf4;
+  box-shadow: 6px 6px 0 #2b7a4b;
+}
+
+.ac-feedback-banner--incorrect {
+  border-color: #b91c1c;
+  background: #fef2f2;
+  box-shadow: 6px 6px 0 #b91c1c;
+}
+
+.ac-feedback-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  max-width: 580px;
+}
+
+.ac-feedback-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+  border: 2px solid currentColor;
+}
+
+.ac-feedback-banner--correct .ac-feedback-icon {
+  background: #2b7a4b;
+  color: #ffffff;
+}
+
+.ac-feedback-banner--incorrect .ac-feedback-icon {
+  background: #b91c1c;
+  color: #ffffff;
+}
+
+.ac-feedback-text h4 {
+  font: 800 1.2rem var(--font-main);
+  margin-bottom: 0.2rem;
+}
+
+.ac-feedback-banner--correct h4 {
+  color: #2b7a4b;
+}
+
+.ac-feedback-banner--incorrect h4 {
+  color: #b91c1c;
+}
+
+.ac-feedback-text p {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--ac-ink);
+}
+
+.ac-feedback-actions {
+  display: flex;
+  gap: 0.8rem;
+}
+
+/* -----------------------------------------------------------------------------
+   Etapa F: Pantalla de Resultados y Finalización
+   ----------------------------------------------------------------------------- */
+.ac-results-card {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: var(--ac-radius);
+  box-shadow: var(--ac-shadow-card);
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 4vw, 2.5rem);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6rem;
+  animation: acScaleUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  max-width: 660px;
+  margin: 0 auto;
+}
+
+.ac-hanko-seal {
+  width: 82px;
+  height: 82px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #ba1c1c, #991b1b);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font: 900 2.5rem var(--font-serif);
+  box-shadow: 0 10px 24px rgba(186, 28, 28, 0.28);
+  transform: rotate(-4deg);
+}
+
+.ac-results-title {
+  font: 900 clamp(2rem, 5vw, 2.8rem) var(--font-serif);
+  color: var(--ac-ink);
+}
+
+.ac-results-score-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  background: #faf6ee;
+  border: 3px solid var(--ac-border);
+  border-radius: 22px;
+  padding: 1.5rem 2.2rem;
+  width: 100%;
+}
+
+.ac-score-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.ac-score-val {
+  font: 900 clamp(2.4rem, 6vw, 3.6rem)/1 var(--font-serif);
+  color: var(--ac-primary);
+}
+
+.ac-score-lbl {
+  font: 800 0.78rem var(--font-main);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #7b6b5e;
+}
+
+.ac-results-message {
+  font-size: 1.15rem;
+  line-height: 1.65;
+  max-width: 500px;
+  color: var(--ac-ink);
+  font-weight: 600;
+}
+
+.ac-results-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.ac-score-divider {
+  width: 1px;
+  height: 46px;
+  background: #e2e8f0;
+}
+
+/* Tarjeta de Bonificación en Resultados */
+.ac-bonus-card {
+  width: 100%;
+  background: linear-gradient(135deg, #fffbeb 0%, #fff7ed 100%);
+  border: 1px solid #fde68a;
+  border-radius: 18px;
+  padding: 1.15rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  text-align: left;
+  box-shadow: 0 8px 24px rgba(217, 119, 6, 0.08);
+}
+
+.ac-bonus-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  border-bottom: 1px dashed rgba(217, 119, 6, 0.35);
+  padding-bottom: 0.7rem;
+}
+
+.ac-bonus-medal {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #92400e;
+}
+
+.ac-bonus-total-xp {
+  background: linear-gradient(135deg, #d97706, #b45309);
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 900;
+  padding: 0.32rem 0.9rem;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
+}
+
+.ac-bonus-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.ac-bonus-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+  color: #475569;
+}
+
+.ac-bonus-row strong {
+  color: #0f172a;
+  font-weight: 800;
+}
+
+.ac-bonus-row.is-highlight {
+  color: #b45309;
+  font-weight: 700;
+}
+
+.ac-bonus-row.is-highlight strong {
+  color: #b45309;
+}
+
+.ac-bonus-reward-pill {
+  background: #ffffff;
+  border: 1px solid #fcd34d;
+  border-radius: 10px;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.8rem;
+  color: #78350f;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  line-height: 1.4;
+}
+
+.ac-bonus-reward-pill code {
+  background: #fef3c7;
+  color: #92400e;
+  padding: 0.1rem 0.4rem;
+  border-radius: 5px;
+  font-weight: 800;
+}
+
+.ac-sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.ac-sync-pill.is-saving {
+  background: rgba(186, 28, 28, 0.06);
+  border: 1px solid rgba(186, 28, 28, 0.16);
+  color: #0f172a;
+}
+
+.ac-sync-pill.is-saved {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+
+.ac-sync-pill.is-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+}
+
+.ac-retry-btn {
+  background: #b91c1c;
+  color: #ffffff;
+  border: none;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* -----------------------------------------------------------------------------
+   Animaciones
+   ----------------------------------------------------------------------------- */
+@keyframes acFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes acScaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes acShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+/* -----------------------------------------------------------------------------
+   Adaptabilidad Móvil (Mobile First)
+   ----------------------------------------------------------------------------- */
+@media (max-width: 680px) {
+  .ac-lesson-header {
+    padding: 0.65rem 1rem;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+  .ac-lesson-progress-wrap {
+    order: 3;
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+  .ac-cultural-banner {
+    padding: 1rem 1.1rem;
+    gap: 0.85rem;
+  }
+  .ac-explain-footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .ac-explain-back-btn,
+  .ac-explain-next-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .ac-options-grid {
+    grid-template-columns: 1fr;
+  }
+  .ac-matching-columns {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+  }
+  .ac-card-container-3d {
+    height: 340px;
+  }
+  .ac-feedback-banner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ac-feedback-actions {
+    justify-content: flex-end;
+  }
+  .ac-results-score-box {
+    gap: 1rem;
+    padding: 1.2rem;
+  }
+  .ac-results-actions .ac-btn,
+  .ac-results-actions .ac-nav-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .ac-intro-card {
+    padding: 1.25rem 1rem;
+    border-radius: 18px;
+  }
+  .ac-explain-header {
+    padding: 1.15rem 1rem;
+    border-radius: 16px;
+  }
+  .ac-explain-grid {
+    grid-template-columns: 1fr;
+  }
+  .ac-explain-card {
+    padding: 1.15rem 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ac-card-inner,
+  .ac-lesson-progress-bar,
+  .ac-option-btn,
+  .ac-match-btn,
+  .ac-feedback-banner,
+  .ac-results-card {
+    transition: none !important;
+    animation: none !important;
+  }
+}

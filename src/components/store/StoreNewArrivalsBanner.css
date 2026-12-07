@@ -1,0 +1,144 @@
+/* =============================================================================
+   HIKARI STORE - BANNER RESPONSIVO: LO NUEVO QUE LLEGÓ A LA TIENDA
+   Soporte adaptativo: STAGE.png (PC 2:1) y HUMAN.png (Móvil 9:16)
+   ============================================================================= */
+
+.st-arrivals-banner-section {
+  width: 100%;
+  margin: 0 0 2.2rem;
+  position: relative;
+}
+
+.st-arrivals-banner-section.st-arrivals-compact {
+  margin: 0 0 1.8rem;
+}
+
+/* Header del Banner */
+.st-arrivals-header {
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.st-arrivals-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(186, 28, 28, 0.08);
+  border: 1px solid rgba(186, 28, 28, 0.25);
+  color: #ba1c1c;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 0.5rem;
+}
+
+.st-arrivals-badge-dot {
+  width: 7px;
+  height: 7px;
+  background: #ba1c1c;
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(186, 28, 28, 0.8);
+  animation: stPulseArrivals 1.8s infinite ease-in-out;
+}
+
+@keyframes stPulseArrivals {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.75); opacity: 0.5; }
+}
+
+.st-arrivals-title {
+  font-size: clamp(1.3rem, 2.4vw, 1.85rem);
+  font-weight: 900;
+  color: #111827;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.35rem;
+  line-height: 1.2;
+}
+
+.st-arrivals-title span {
+  color: #ba1c1c;
+}
+
+.st-arrivals-desc {
+  font-size: 0.92rem;
+  color: #64748b;
+  max-width: 680px;
+  margin: 0;
+  line-height: 1.45;
+}
+
+/* Tarjeta Contenedora del Banner */
+.st-arrivals-card {
+  display: block;
+  position: relative;
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: #000000;
+  text-decoration: none;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+  user-select: none;
+}
+
+.st-arrivals-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2), 0 0 24px rgba(186, 28, 28, 0.25);
+}
+
+/* Picture & Img Responsivos */
+.st-arrivals-picture {
+  display: block;
+  width: 100%;
+  line-height: 0;
+}
+
+.st-arrivals-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.st-arrivals-card:hover .st-arrivals-img {
+  transform: scale(1.02);
+}
+
+/* ==========================================
+   ADAPTACIÓN PARA CELULARES (<= 768px)
+   ========================================== */
+@media (max-width: 768px) {
+  .st-arrivals-banner-section {
+    margin: 0 0 1.6rem;
+  }
+
+  .st-arrivals-header {
+    text-align: center;
+    margin-bottom: 0.8rem;
+  }
+
+  .st-arrivals-title {
+    font-size: 1.25rem;
+  }
+
+  .st-arrivals-desc {
+    font-size: 0.85rem;
+    margin: 0 auto;
+  }
+
+  .st-arrivals-card {
+    border-radius: 14px;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .st-arrivals-img {
+    max-height: 540px;
+    object-position: center;
+  }
+}

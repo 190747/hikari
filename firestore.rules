@@ -1,0 +1,77 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Funciones auxiliares de seguridad
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isSuperAdmin() {
+      return isAuthenticated() && (
+        request.auth.token.rol == 'superadmin' || 
+        request.auth.token.role == 'superadmin' ||
+        get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.rol == 'superadmin'
+      );
+    }
+
+    // =========================================================================
+    // COLECCIÓN: USUARIOS (Perfiles y Gestión)
+    // =========================================================================
+    match /usuarios/{userId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && request.auth.uid == userId;
+      allow update: if isOwner(userId) || isSuperAdmin();
+      allow delete: if isSuperAdmin();
+
+      // =======================================================================
+      // FASE 4: SEGUIMIENTO DE PROGRESO DE APRENDIZAJE (HIKARI Academy)
+      // Cada estudiante consulta y actualiza ÚNICAMENTE su propio progreso.
+      // Un estudiante no puede leer ni modificar el progreso de otro.
+      // =======================================================================
+      match /progresoCursos/{cursoId} {
+        allow read: if isOwner(userId) || isSuperAdmin();
+        allow write: if isOwner(userId) || isSuperAdmin();
+
+        // Subcolección de actividades / lecciones individuales
+        match /actividades/{leccionId} {
+          allow read: if isOwner(userId) || isSuperAdmin();
+          allow write: if isOwner(userId) || isSuperAdmin();
+        }
+      }
+    }
+
+    // =========================================================================
+    // COLECCIONES DE COMERCIO ELECTRÓNICO, CONTENIDO Y AUDITORÍA
+    // Preservadas sin alterar el funcionamiento del panel SU ni la tienda.
+    // =========================================================================
+    match /productos/{document=**} {
+      allow read: if true;
+      allow write: if isSuperAdmin();
+    }
+
+    match /pedidos/{pedidoId} {
+      allow read: if isAuthenticated() && (resource.data.userId == request.auth.uid || isSuperAdmin());
+      allow create: if isAuthenticated();
+      allow update, delete: if isSuperAdmin();
+    }
+
+    match /cursos/{document=**} {
+      allow read: if true;
+      allow write: if isSuperAdmin();
+    }
+
+    match /articulos/{document=**} {
+      allow read: if true;
+      allow write: if isSuperAdmin();
+    }
+
+    match /auditoria/{document=**} {
+      allow read, write: if isSuperAdmin();
+    }
+  }
+}

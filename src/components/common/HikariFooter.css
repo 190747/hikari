@@ -1,0 +1,334 @@
+/* =============================================================================
+   HIKARI ECOSYSTEM OFFICIAL FOOTER
+   100% Responsivo — Diseñado para Tienda, Academia, Landing y Perfil
+   ============================================================================= */
+
+.hk-footer {
+  background-color: #0c0909;
+  color: #e2e8f0;
+  border-top: 2px solid rgba(179, 20, 27, 0.4);
+  font-family: inherit;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: auto;
+}
+
+.hk-footer-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 3.5rem 4vw 2.5rem;
+  box-sizing: border-box;
+}
+
+/* Grilla principal de 4 columnas */
+.hk-footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 2.8rem;
+  margin-bottom: 3rem;
+  box-sizing: border-box;
+}
+
+/* Columna 1: Brand */
+.hk-footer-brand-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.hk-footer-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.hk-footer-logo {
+  height: 38px;
+  width: auto;
+  display: block;
+  mix-blend-mode: screen;
+}
+
+.hk-footer-brand-text {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.hk-footer-brand-text small {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #b3141b;
+}
+
+.hk-footer-desc {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #94a3b8;
+  margin: 0;
+  max-width: 340px;
+}
+
+.hk-footer-hanko {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #cbd5e1;
+}
+
+.hk-footer-hanko-seal {
+  width: 22px;
+  height: 22px;
+  background: #b3141b;
+  color: #ffffff;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 0.78rem;
+}
+
+/* Columnas de navegación */
+.hk-footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.hk-footer-col-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0 0 0.4rem 0;
+  position: relative;
+  display: inline-block;
+}
+
+.hk-footer-col-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 24px;
+  height: 2px;
+  background: #b3141b;
+  border-radius: 2px;
+}
+
+.hk-footer-nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.hk-footer-link {
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.hk-footer-link:hover {
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+.hk-footer-link:hover::before {
+  content: "›";
+  color: #b3141b;
+  font-weight: 800;
+}
+
+/* Redes Sociales */
+.hk-footer-social-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.4rem;
+}
+
+.hk-footer-social-label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #cbd5e1;
+}
+
+.hk-footer-social-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.hk-social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hk-social-btn svg {
+  width: 17px;
+  height: 17px;
+  transition: transform 0.2s ease;
+}
+
+.hk-social-btn.fb:hover {
+  background: #1877f2;
+  border-color: #1877f2;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(24, 119, 242, 0.35);
+}
+
+.hk-social-btn.ig:hover {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  border-color: #dc2743;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(220, 39, 67, 0.35);
+}
+
+.hk-social-btn.tt:hover {
+  background: #000000;
+  border-color: #ff0050;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(0, 242, 234, 0.3), 0 4px 14px rgba(255, 0, 80, 0.3);
+}
+
+.hk-social-btn:hover svg {
+  transform: scale(1.1);
+}
+
+/* Info de soporte */
+.hk-footer-support-box {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.hk-footer-support-box strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Barra inferior (Copyright y pagos) */
+.hk-footer-bottom {
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+.hk-footer-copy {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.hk-footer-payments {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.hk-payment-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+}
+
+/* =============================================================================
+   RESPONSIVE DESIGN (TABLETS Y MÓVILES)
+   ============================================================================= */
+
+@media (max-width: 980px) {
+  .hk-footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.2rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .hk-footer-inner {
+    padding: 2.5rem 4vw 2rem;
+  }
+
+  .hk-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .hk-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .hk-footer-social-row {
+    width: 100%;
+  }
+
+  .hk-social-btn {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .hk-footer-social-row {
+    flex-direction: column;
+  }
+  .hk-social-btn {
+    width: 100%;
+  }
+}
+

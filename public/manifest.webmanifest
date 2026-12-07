@@ -1,0 +1,32 @@
+{
+  "name": "HIKARI · Smart Pet & Cultural Ecosystem",
+  "short_name": "HIKARI",
+  "description": "Tienda oficial K-Pop y Anime, Academia interactiva de Coreano y Japonés, Music Learning y noticias.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#8b0101",
+  "background_color": "#f3ecdc",
+  "lang": "es-MX",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

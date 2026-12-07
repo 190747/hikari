@@ -1,0 +1,123 @@
+/* =============================================================================
+   HIKARI STORE - BANNERS RESPONSIVOS DE COMIDA & SNACKS (PC & MÓVIL)
+   ============================================================================= */
+
+.st-food-banner-wrap {
+  width: 100%;
+  margin: 0 0 2.2rem;
+}
+
+.st-food-banner-aespa {
+  margin: 2.5rem 0;
+}
+
+.st-food-banner-header {
+  margin-bottom: 0.9rem;
+  text-align: left;
+}
+
+.st-food-banner-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(186, 28, 28, 0.08);
+  border: 1px solid rgba(186, 28, 28, 0.25);
+  color: #ba1c1c;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 0.45rem;
+}
+
+.st-food-banner-oreo .st-food-banner-badge {
+  background: rgba(109, 40, 217, 0.08);
+  border-color: rgba(109, 40, 217, 0.25);
+  color: #6d28d9;
+}
+
+.st-food-banner-dot {
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  border-radius: 50%;
+  animation: stFoodPulse 1.8s infinite ease-in-out;
+}
+
+@keyframes stFoodPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.75); opacity: 0.45; }
+}
+
+.st-food-banner-title {
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 900;
+  color: #111827;
+  margin: 0 0 0.25rem;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.st-food-banner-sub {
+  font-size: 0.9rem;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.45;
+}
+
+.st-food-banner-card {
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: #000000;
+}
+
+.st-food-banner-picture {
+  display: block;
+  width: 100%;
+  line-height: 0;
+}
+
+.st-food-banner-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.st-food-banner-card:hover .st-food-banner-img {
+  transform: scale(1.015);
+}
+
+/* ==========================================
+   ADAPTACIÓN PARA CELULARES (<= 768px)
+   ========================================== */
+@media (max-width: 768px) {
+  .st-food-banner-wrap {
+    margin: 0 0 1.6rem;
+  }
+
+  .st-food-banner-aespa {
+    margin: 1.8rem 0;
+  }
+
+  .st-food-banner-header {
+    text-align: center;
+  }
+
+  .st-food-banner-card {
+    border-radius: 14px;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .st-food-banner-img {
+    max-height: 580px;
+    object-position: center;
+  }
+}

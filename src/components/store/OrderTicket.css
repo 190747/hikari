@@ -1,0 +1,529 @@
+/* =============================================================================
+   HIKARI OFFICIAL PURCHASE TICKET - ESTILO RECIBO FORMAL / TICKET DE COMPRA
+   ============================================================================= */
+
+.st-ticket-wrapper {
+  width: 100%;
+  max-width: 600px;
+  margin: 1.5rem auto 2.5rem;
+  perspective: 1000px;
+}
+
+/* Contenedor del Ticket con apariencia de papel de alta gama */
+.st-ticket {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 14px 40px -10px rgba(18, 22, 33, 0.12),
+              0 0 1px 1px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  position: relative;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #1e293b;
+}
+
+/* Efecto de borde dentado / corte de recibo en la parte superior e inferior */
+.st-ticket-cutout-top {
+  height: 6px;
+  background: linear-gradient(90deg, #b3141b 0%, #1a1615 100%);
+}
+
+.st-ticket-header {
+  padding: 2rem 2.2rem 1.4rem;
+  text-align: center;
+  border-bottom: 1px dashed #cbd5e1;
+  position: relative;
+  background: #fafafc;
+}
+
+.st-ticket-kiki-top-wrap {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 0.85rem;
+  display: inline-block;
+}
+
+.st-ticket-kiki-top-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #b3141b;
+  box-shadow: 0 6px 18px rgba(179, 20, 27, 0.28);
+  display: block;
+  background: #ffffff;
+}
+
+.st-ticket-kiki-top-seal {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 24px;
+  height: 24px;
+  background: #b3141b;
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.st-ticket-store-name {
+  font-size: 1.35rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #0f172a;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.st-ticket-subname {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: #64748b;
+  margin-top: 0.25rem;
+}
+
+.st-ticket-doc-title {
+  display: inline-block;
+  margin-top: 0.85rem;
+  padding: 0.3rem 0.9rem;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #334155;
+  text-transform: uppercase;
+}
+
+/* Metadatos de la orden (Folio, Fecha, Cajero, etc.) */
+.st-ticket-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem 1.4rem;
+  padding: 1.4rem 2.2rem;
+  background: #ffffff;
+  border-bottom: 1px dashed #cbd5e1;
+  font-size: 0.82rem;
+}
+
+.st-ticket-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.st-ticket-meta-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.st-ticket-meta-val {
+  font-weight: 700;
+  color: #0f172a;
+  word-break: break-word;
+}
+
+.st-ticket-meta-val.is-folio {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.92rem;
+  color: #b3141b;
+  letter-spacing: 1px;
+}
+
+.st-ticket-meta-val.is-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #16a34a;
+}
+
+/* Cuerpo de Productos / Artículos */
+.st-ticket-body {
+  padding: 1.4rem 2.2rem;
+  background: #ffffff;
+}
+
+.st-ticket-table-title {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #475569;
+  margin-bottom: 0.8rem;
+}
+
+.st-ticket-items-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.st-ticket-items-table th {
+  text-align: left;
+  padding: 0.5rem 0.4rem;
+  border-bottom: 1.5px solid #cbd5e1;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #475569;
+  text-transform: uppercase;
+}
+
+.st-ticket-items-table th.col-qty {
+  width: 50px;
+  text-align: center;
+}
+
+.st-ticket-items-table th.col-price {
+  text-align: right;
+  width: 110px;
+}
+
+.st-ticket-items-table td {
+  padding: 0.75rem 0.4rem;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: top;
+}
+
+.st-ticket-items-table td.col-qty {
+  text-align: center;
+  font-weight: 700;
+  color: #475569;
+}
+
+.st-ticket-items-table td.col-desc {
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.st-ticket-item-sub {
+  display: block;
+  font-size: 0.72rem;
+  color: #64748b;
+  margin-top: 0.2rem;
+}
+
+.st-ticket-items-table td.col-price {
+  text-align: right;
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
+}
+
+/* Desglose de Totales e Impuestos */
+.st-ticket-totals-box {
+  padding: 1.2rem 2.2rem;
+  background: #f8fafc;
+  border-top: 1px dashed #cbd5e1;
+  border-bottom: 1px dashed #cbd5e1;
+}
+
+.st-ticket-totals-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.84rem;
+  color: #475569;
+  padding: 0.35rem 0;
+}
+
+.st-ticket-totals-row.is-grand-total {
+  border-top: 1.5px solid #cbd5e1;
+  margin-top: 0.5rem;
+  padding-top: 0.8rem;
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+.st-ticket-totals-row.is-grand-total .total-amount {
+  color: #b3141b;
+  font-size: 1.35rem;
+  letter-spacing: -0.5px;
+}
+
+/* Código de Barras y Agradecimiento */
+.st-ticket-footer {
+  padding: 1.8rem 2.2rem 2rem;
+  text-align: center;
+  background: #ffffff;
+}
+
+.st-ticket-barcode-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.2rem;
+}
+
+.st-ticket-barcode-svg {
+  width: 260px;
+  height: 52px;
+}
+
+.st-ticket-barcode-digits {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #475569;
+  margin-top: 0.35rem;
+}
+
+.st-ticket-appreciation {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 0.3rem;
+}
+
+.st-ticket-japanese-thanks {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #b3141b;
+  letter-spacing: 1px;
+  margin-bottom: 0.6rem;
+}
+
+.st-ticket-legal-text {
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: #64748b;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+/* Sección de Mascota KIKI y Logo Oficial al final del ticket */
+.st-ticket-mascot-section {
+  margin-top: 1.3rem;
+  padding-top: 1.3rem;
+  border-top: 1px dashed #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  align-items: center;
+}
+
+.st-ticket-kiki-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: #fdfaf6;
+  border: 1px solid #ebdccc;
+  border-radius: 12px;
+  padding: 0.9rem 1.1rem;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.st-ticket-kiki-avatar-wrap {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+}
+
+.st-ticket-kiki-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #b3141b;
+  box-shadow: 0 4px 10px rgba(179, 20, 27, 0.15);
+}
+
+.st-ticket-kiki-badge {
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #b3141b;
+  color: #ffffff;
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.st-ticket-kiki-message {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 1;
+}
+
+.st-ticket-kiki-name {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #b3141b;
+  letter-spacing: 0.5px;
+}
+
+.st-ticket-kiki-speech {
+  font-size: 0.74rem;
+  line-height: 1.35;
+  color: #475569;
+  margin: 0;
+  font-style: italic;
+}
+
+.st-ticket-brand-closure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0 0.2rem;
+}
+
+.st-ticket-brand-logo {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.st-ticket-brand-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.st-ticket-brand-text strong {
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  color: #0f172a;
+}
+
+.st-ticket-brand-text span {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #64748b;
+  letter-spacing: 0.5px;
+}
+
+/* Barra de Acciones del Ticket (Imprimir, Copiar, Navegar) */
+.st-ticket-actions-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.8rem;
+  flex-wrap: wrap;
+}
+
+.st-ticket-btn-print {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.6rem;
+  background: #0f172a;
+  color: #ffffff;
+  border: 1.5px solid #0f172a;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.st-ticket-btn-print:hover {
+  background: #1e293b;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2);
+}
+
+.st-ticket-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.4rem;
+  background: #ffffff;
+  color: #1e293b;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.st-ticket-btn-secondary:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+
+/* =============================================================================
+   ESTILOS DE IMPRESIÓN (WINDOW.PRINT)
+   ============================================================================= */
+@media print {
+  /* Ocultar elementos de navegación y footer al imprimir */
+  body * {
+    visibility: hidden;
+  }
+  .st-ticket, .st-ticket * {
+    visibility: visible;
+  }
+  .st-ticket-wrapper {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  .st-ticket {
+    border: none;
+    box-shadow: none;
+  }
+  .st-ticket-actions-bar,
+  .st-header,
+  .st-footer,
+  .st-back {
+    display: none !important;
+  }
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .st-ticket-header,
+  .st-ticket-meta-grid,
+  .st-ticket-body,
+  .st-ticket-totals-box,
+  .st-ticket-footer {
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
+  }
+  .st-ticket-meta-grid {
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+  }
+  .st-ticket-actions-bar {
+    flex-direction: column;
+    width: 100%;
+  }
+  .st-ticket-actions-bar button,
+  .st-ticket-actions-bar a {
+    width: 100%;
+    justify-content: center;
+  }
+}
+

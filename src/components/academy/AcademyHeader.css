@@ -1,0 +1,418 @@
+/* =============================================================================
+   HIKARI ACADEMY - NAVBAR FORMAL & 100% RESPONSIVO
+   Exclusivo del ecosistema Academia + Botón Inicio al Index
+   ============================================================================= */
+
+.ach-header {
+  position: sticky;
+  top: 0;
+  z-index: 800;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.ach-header-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  box-sizing: border-box;
+}
+
+/* Izquierda: Hamburguesa + Logo + Marca */
+.ach-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.ach-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.ach-header .ach-brand img {
+  height: 76px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  transform: scale(1.28);
+  transform-origin: left center;
+}
+
+.ach-brand-label {
+  font-size: 1.08rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ach-brand-tag {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ba1c1c;
+  padding: 0.16rem 0.45rem;
+  background: rgba(186, 28, 28, 0.08);
+  border: 1px solid rgba(186, 28, 28, 0.16);
+  border-radius: 5px;
+  line-height: 1.1;
+}
+
+/* Centro: Navegación Formal de Academia (Desktop > 1024px) */
+.ach-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.9rem, 1.5vw, 1.75rem);
+  flex: 1;
+  min-width: 0;
+}
+
+.ach-nav-link {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #475569;
+  padding: 0.42rem 0.15rem;
+  position: relative;
+  text-decoration: none;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: color 0.18s ease;
+}
+
+.ach-nav-link:hover {
+  color: #0f172a;
+}
+
+.ach-nav-link.active {
+  color: #ba1c1c;
+  font-weight: 700;
+}
+
+.ach-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: #ba1c1c;
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ach-nav-link:hover::after,
+.ach-nav-link.active::after {
+  transform: scaleX(1);
+}
+
+/* Derecha: Botón Inicio (al index) + Avatar */
+.ach-right {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-shrink: 0;
+}
+
+.ach-home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 0.48rem 1.05rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.18s ease, transform 0.15s ease;
+}
+
+.ach-home-btn:hover {
+  background: #ba1c1c;
+  transform: translateY(-1px);
+}
+
+.ach-avatar-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ba1c1c;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  flex-shrink: 0;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(186, 28, 28, 0.25);
+  transition: transform 0.18s ease;
+}
+
+.ach-avatar-btn:hover {
+  transform: scale(1.06);
+}
+
+/* Botón Hamburguesa (oculto en desktop) */
+.ach-mobile-toggle {
+  display: none;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+  color: #0f172a;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.18s, border-color 0.18s;
+}
+
+.ach-mobile-toggle:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.ach-mobile-quick-strip {
+  display: none;
+}
+
+.ach-mobile-backdrop {
+  display: none;
+}
+
+.ach-mobile-menu {
+  display: none;
+}
+
+/* ==========================================
+   BREAKPOINT TABLET Y MÓVIL (<= 1024px)
+   ========================================== */
+@media (max-width: 1024px) {
+  .ach-nav {
+    display: none;
+  }
+
+  .ach-mobile-toggle {
+    display: inline-flex;
+  }
+
+  .ach-header-inner {
+    padding: 0 1rem;
+    height: 60px;
+    gap: 0.6rem;
+  }
+
+  /* Cinta horizontal táctil de Academia */
+  .ach-mobile-quick-strip {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.52rem 1rem;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .ach-mobile-quick-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ach-quick-pill {
+    flex-shrink: 0;
+    padding: 0.36rem 0.82rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #475569;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.18s ease;
+  }
+
+  .ach-quick-pill.active {
+    background: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
+  }
+
+  .ach-mobile-backdrop {
+    display: block;
+    position: fixed;
+    inset: 60px 0 0 0;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    z-index: 790;
+    animation: achFadeIn 0.18s ease-out;
+  }
+
+  .ach-mobile-menu {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+    z-index: 810;
+    max-height: calc(100dvh - 60px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    animation: achSlideDown 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .ach-mobile-menu-inner {
+    padding: 1rem 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .ach-mobile-user-card {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.75rem 0.9rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    margin-bottom: 0.4rem;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .ach-mobile-user-card strong {
+    display: block;
+    font-size: 0.92rem;
+    color: #0f172a;
+  }
+
+  .ach-mobile-user-card small {
+    display: block;
+    font-size: 0.76rem;
+    color: #64748b;
+  }
+
+  .ach-mobile-section-label {
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: #94a3b8;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0.55rem 0 0.25rem 0.2rem;
+  }
+
+  .ach-mobile-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.68rem 0.85rem;
+    color: #1e293b;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.92rem;
+    border-radius: 9px;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .ach-mobile-link-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .ach-mobile-link:hover {
+    background: #f8fafc;
+    color: #ba1c1c;
+  }
+
+  .ach-mobile-link.active {
+    background: rgba(186, 28, 28, 0.08);
+    color: #ba1c1c;
+    font-weight: 700;
+  }
+
+  .ach-mobile-active-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ba1c1c;
+  }
+
+  .ach-mobile-divider {
+    height: 1px;
+    background: #f1f5f9;
+    margin: 0.45rem 0;
+  }
+}
+
+/* ==========================================
+   AJUSTES FINOS PARA TELÉFONOS ESTRECHOS (<= 540px)
+   ========================================== */
+@media (max-width: 540px) {
+  .ach-header-inner {
+    padding: 0 0.75rem;
+    gap: 0.4rem;
+  }
+
+  .ach-brand img {
+    height: 36px;
+  }
+
+  .ach-brand-tag {
+    display: none;
+  }
+
+  .ach-home-btn {
+    padding: 0.42rem 0.8rem;
+    font-size: 0.76rem;
+  }
+}
+
+@keyframes achSlideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes achFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

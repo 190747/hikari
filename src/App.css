@@ -1,0 +1,36 @@
+.app-main-container {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--hikari-sumi-bg);
+}
+
+/* Subtle decorative vertical banner on the side */
+.vertical-kanji-ribbon {
+  position: fixed;
+  left: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: var(--hikari-taupe-dim);
+  letter-spacing: 2px;
+  user-select: none;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.45;
+  transition: opacity 0.3s ease;
+}
+
+@media (max-width: 850px) {
+  .vertical-kanji-ribbon {
+    display: none;
+  }
+}

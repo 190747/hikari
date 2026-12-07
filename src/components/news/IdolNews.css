@@ -1,0 +1,842 @@
+/* =============================================================================
+   HIKARI IDOL NEWS - ESTILO WEVERSE & INSTAGRAM
+   Body oscuro de alto impacto (#0f1015) + Cards de información Blancas (#ffffff)
+   ============================================================================= */
+
+.in-container {
+  min-height: 100vh;
+  background-color: #f8fafc;
+  color: #0f172a;
+  font-family: var(--font-main, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* ==========================================
+   VIDEO BANNER RESPONSIVO AL INICIO (PC & MÓVIL)
+   ========================================== */
+.in-video-banner {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #000000;
+  line-height: 0;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.in-video {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* En Desktop/PC se muestra BANNER PC */
+.in-video-pc {
+  display: block;
+}
+
+.in-video-movil {
+  display: none;
+}
+
+/* En Móvil (<= 768px) se muestra BANNER MOVIL */
+@media (max-width: 768px) {
+  .in-video-pc {
+    display: none !important;
+  }
+  .in-video-movil {
+    display: block !important;
+  }
+}
+
+/* ==========================================
+   CABECERA EDITORIAL DE NOTICIAS HIKARI
+   ========================================== */
+.in-hero-banner {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 2.2rem 1.25rem 1.9rem;
+  text-align: center;
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.in-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(186, 28, 28, 0.08);
+  border: 1px solid rgba(186, 28, 28, 0.2);
+  color: #ba1c1c;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  padding: 0.32rem 0.9rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+.in-hero-badge-dot {
+  width: 6px;
+  height: 6px;
+  background: #ba1c1c;
+  border-radius: 50%;
+  animation: inPulseWeverse 1.8s infinite ease-in-out;
+}
+
+@keyframes inPulseWeverse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+
+.in-hero-title {
+  font-size: clamp(1.75rem, 3.8vw, 2.5rem);
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  margin: 0 0 0.5rem;
+  color: #0f172a;
+}
+
+.in-hero-title span {
+  color: #ba1c1c;
+}
+
+.in-hero-subtitle {
+  font-size: clamp(0.9rem, 1.8vw, 1.02rem);
+  color: #475569;
+  max-width: 640px;
+  margin: 0 auto;
+  line-height: 1.55;
+}
+
+/* ==========================================
+   FEED DE PUBLICACIONES EDITORIAL HIKARI
+   ========================================== */
+.in-feed-container {
+  width: 100%;
+  max-width: 760px;
+  box-sizing: border-box;
+  margin: 0 auto 3.5rem;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* TARJETA EDITORIAL */
+.in-post-card {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 26px rgba(15, 23, 42, 0.05);
+  border: 1px solid #e2e8f0;
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.in-post-card:hover {
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.09);
+}
+
+/* Header del Post */
+.in-post-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem 0.85rem;
+  border-bottom: 1px solid #f1f5f9;
+  background: #ffffff;
+}
+
+.in-post-user-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.in-post-avatar-ring {
+  padding: 2px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ba1c1c 0%, #0f172a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.in-post-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  user-select: none;
+  object-fit: cover;
+}
+
+.in-post-user-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.in-post-handle-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.wv-idol-name {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: -0.01em;
+}
+
+.wv-korean-name {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #4b5563;
+}
+
+/* Badge Weverse ARTIST */
+.wv-artist-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 0.64rem;
+  font-weight: 800;
+  padding: 0.18rem 0.5rem;
+  border-radius: 4px;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.wv-artist-badge .wv-star {
+  font-size: 0.65rem;
+}
+
+.in-verified-badge {
+  color: #0284c7;
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.wv-post-subrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  color: #6b7280;
+  margin-top: 0.2rem;
+}
+
+.wv-community-tag {
+  color: #4f46e5;
+  font-weight: 600;
+  background: #eef2ff;
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+}
+
+.wv-dot {
+  color: #9ca3af;
+}
+
+.wv-location {
+  font-size: 0.74rem;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.in-post-more-btn {
+  background: none;
+  border: none;
+  color: #9ca3af;
+  font-size: 1.3rem;
+  cursor: pointer;
+  padding: 0.3rem 0.5rem;
+  border-radius: 6px;
+  line-height: 1;
+  transition: color 0.15s, background 0.15s;
+}
+
+.in-post-more-btn:hover {
+  color: #111827;
+  background: #f3f4f6;
+}
+
+/* ==========================================
+   MEDIA / IMAGEN RESPONSIVA (PC VS MÓVIL)
+   ========================================== */
+.in-post-media-container {
+  position: relative;
+  width: 100%;
+  background: #000000;
+  overflow: hidden;
+  user-select: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.in-post-picture {
+  display: block;
+  width: 100%;
+}
+
+.in-post-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+/* Corazón gigante al hacer doble toque */
+.in-burst-heart {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  pointer-events: none;
+  z-index: 10;
+  color: #ffffff;
+  filter: drop-shadow(0 4px 15px rgba(0, 210, 180, 0.8));
+  animation: inBurstHeartAnim 0.85s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes inBurstHeartAnim {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+  35% { transform: translate(-50%, -50%) scale(1.35); opacity: 1; }
+  60% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1.4); opacity: 0; }
+}
+
+/* ==========================================
+   BARRA DE ACCIONES WEVERSE (CHEER / LIKE)
+   ========================================== */
+.in-post-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.85rem 1.15rem 0.5rem;
+  border-bottom: 1px solid #f3f4f6;
+  background: #ffffff;
+}
+
+.in-actions-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+/* Botón Cheer Weverse */
+.wv-cheer-btn {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  cursor: pointer;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.wv-cheer-btn:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #0f172a;
+  transform: translateY(-1px);
+}
+
+.wv-cheer-btn:active {
+  transform: scale(0.95);
+}
+
+.wv-cheer-btn.liked {
+  background: rgba(186, 28, 28, 0.09);
+  border-color: #ba1c1c;
+  color: #ba1c1c;
+  font-weight: 700;
+  animation: inHeartPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.wv-cheer-btn.liked svg {
+  color: #ba1c1c;
+  fill: #ba1c1c;
+}
+
+@keyframes inHeartPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+/* Botón Comentarios */
+.wv-comment-nav-btn {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  cursor: pointer;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.wv-comment-nav-btn:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+.in-actions-right {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.wv-icon-btn {
+  background: none;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  padding: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.15s ease;
+}
+
+.wv-icon-btn:hover {
+  color: #0f172a;
+  background: #f1f5f9;
+}
+
+.wv-icon-btn.saved {
+  color: #f59e0b;
+}
+
+/* ==========================================
+   CUERPO DEL POST & TEXTO EDITORIAL
+   ========================================== */
+.in-post-body {
+  padding: 0.85rem 1.15rem 1.25rem;
+  background: #ffffff;
+}
+
+.wv-campaign-tag-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.in-post-campaign-pill {
+  display: inline-block;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  text-transform: uppercase;
+}
+
+.wv-exclusive-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #0f172a;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+}
+
+.in-post-headline {
+  font-size: 1.08rem;
+  font-weight: 750;
+  line-height: 1.45;
+  color: #0f172a;
+  margin: 0 0 0.65rem;
+}
+
+.in-post-caption-box {
+  position: relative;
+  font-size: 0.91rem;
+  line-height: 1.68;
+  color: #334155;
+  white-space: pre-line;
+}
+
+.in-post-caption-collapsed {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.in-expand-caption-btn {
+  background: none;
+  border: none;
+  color: #64748b;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.35rem 0;
+  margin-top: 0.3rem;
+  display: inline-block;
+}
+
+.in-expand-caption-btn:hover {
+  color: #0f172a;
+  text-decoration: underline;
+}
+
+.in-post-hashtags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+}
+
+.in-hashtag {
+  font-size: 0.82rem;
+  color: #0284c7;
+  text-decoration: none;
+  font-weight: 600;
+  background: #f0f9ff;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  transition: all 0.15s ease;
+}
+
+.in-hashtag:hover {
+  color: #0369a1;
+  background: #e0f2fe;
+}
+
+/* ==========================================
+   SECCIÓN DE COMENTARIOS EN TARJETA BLANCA
+   ========================================== */
+.in-comments-section {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid #f1f5f9;
+  background: #ffffff;
+}
+
+.in-view-all-comments-btn {
+  background: none;
+  border: none;
+  color: #64748b;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.2rem 0;
+  margin-bottom: 0.7rem;
+  display: block;
+}
+
+.in-view-all-comments-btn:hover {
+  color: #0f172a;
+}
+
+.in-comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 0.95rem;
+  max-height: 290px;
+  overflow-y: auto;
+  padding-right: 0.3rem;
+  scrollbar-width: thin;
+}
+
+/* Burbuja de Comentario Weverse */
+.in-comment-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  background: #f8fafc;
+  padding: 0.65rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid #eef2f6;
+}
+
+.in-comment-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.in-comment-author {
+  font-weight: 700;
+  color: #0f172a;
+  margin-right: 0.4rem;
+}
+
+.in-comment-text {
+  color: #334155;
+  word-break: break-word;
+}
+
+.in-comment-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.74rem;
+  color: #94a3b8;
+  margin-top: 0.2rem;
+}
+
+.in-comment-like-btn {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 0.2rem;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.in-comment-like-btn:hover {
+  transform: scale(1.15);
+}
+
+.in-comment-like-btn.liked {
+  color: #ef4444;
+}
+
+/* Formulario para Agregar Comentario */
+.in-add-comment-form {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-top: 0.75rem;
+}
+
+.in-my-avatar-mini {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #0f172a;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.in-comment-input {
+  flex: 1;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  padding: 0.6rem 1rem;
+  font-size: 0.86rem;
+  color: #0f172a;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.in-comment-input:focus {
+  border-color: #ba1c1c;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(186, 28, 28, 0.12);
+}
+
+.in-comment-input::placeholder {
+  color: #94a3b8;
+}
+
+.in-comment-submit-btn {
+  background: #ba1c1c;
+  border: none;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  transition: all 0.2s ease;
+}
+
+.in-comment-submit-btn:hover:not(:disabled) {
+  background: #991b1b;
+  transform: translateY(-1px);
+}
+
+.in-comment-submit-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background: #cbd5e1;
+  color: #64748b;
+}
+
+/* ==========================================
+   TOAST FLOTANTE DE NOTIFICACIÓN
+   ========================================== */
+.in-toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 16, 21, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  padding: 0.7rem 1.35rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  animation: inToastIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes inToastIn {
+  from { opacity: 0; transform: translate(-50%, 15px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* ==========================================
+   ADAPTACIÓN ESTRICTAMENTE RESPONSIVA
+   ========================================== */
+@media (max-width: 768px) {
+  .in-hero-banner {
+    padding: 1.8rem 0.8rem 1.3rem;
+  }
+
+  .in-feed-container {
+    padding: 0 0.5rem;
+    margin: 0 auto 2.5rem;
+    gap: 1.5rem;
+  }
+
+  .in-post-card {
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  .in-post-header {
+    padding: 0.85rem 0.9rem 0.75rem;
+  }
+
+  .in-post-avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .wv-idol-name {
+    font-size: 0.92rem;
+  }
+
+  .in-post-body {
+    padding: 0.75rem 0.9rem 1.1rem;
+  }
+
+  .in-post-actions {
+    padding: 0.75rem 0.9rem 0.4rem;
+  }
+
+  /* En móvil la imagen debe mostrarse completa sin recortarse */
+  .in-post-media-container {
+    max-height: none;
+    height: auto;
+  }
+
+  .in-post-img {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+  }
+}
+
+@media (max-width: 480px) {
+  .in-feed-container {
+    padding: 0 0.45rem;
+    gap: 1.25rem;
+  }
+  .in-post-header {
+    padding: 0.75rem 0.8rem;
+    gap: 0.5rem;
+  }
+  .in-post-user-info {
+    min-width: 0;
+    flex: 1;
+  }
+  .in-post-body {
+    padding: 0.75rem 0.85rem 1rem;
+  }
+  .in-post-actions {
+    padding: 0.65rem 0.8rem 0.45rem;
+  }
+  .in-post-headline {
+    font-size: 0.96rem;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .in-post-caption-box {
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+  }
+  .in-post-campaign-pill {
+    max-width: 100%;
+    white-space: normal;
+    word-break: break-word;
+  }
+  .wv-cheer-btn, .wv-comment-nav-btn {
+    padding: 0.36rem 0.62rem;
+    font-size: 0.75rem;
+  }
+}

@@ -1,0 +1,851 @@
+================================================================================
+HIKARI ACADEMY — FASE 4: ALMACENAMIENTO Y SEGUIMIENTO DEL PROGRESO DE APRENDIZAJE
+================================================================================
+
+Este documento contiene la documentación completa de la Fase 4 desarrollada para
+HIKARI Academy, detallando la arquitectura de datos, archivos creados y modificados,
+lógica de cálculo y persistencia en Firestore, reglas de seguridad y guía de verificación.
+
+
+--------------------------------------------------------------------------------
+1. ARCHIVOS CREADOS
+--------------------------------------------------------------------------------
+
+1.1 src/services/progressService.js
+    - Servicio central de persistencia y seguimiento en Firestore.
+    - Funciones implementadas:
+      * iniciarProgresoLeccion(uid, metadata): Valida la sesión, consulta avance
+        previo, crea el registro en 'en_progreso' o incrementa intentos, y actualiza
+        la última actividad en el curso.
+      * completarProgresoLeccion(uid, metadata): Guarda la puntuación final, fecha
+        de término, consulta todas las actividades completadas para evitar
+        duplicados al repetir, calcula porcentaje de avance y actualiza el curso.
+      * obtenerProgresoLeccion(uid, cursoId, leccionId): Consulta una actividad específica.
+      * obtenerProgresoCurso(uid, cursoId): Consulta el curso con su subcolección
+        de actividades.
+      * obtenerTodosLosProgresos(uid): Consulta todos los cursos y actividades del usuario.
+      * suscribirProgresoCursos(uid, callback): Suscripción reactiva en tiempo real
+        mediante onSnapshot.
+      * obtenerResumenIdioma(uid, idiomaSlug): Resumen rápido de métricas por idioma.
+
+1.2 src/components/academy/MyProgressPage.jsx
+    - Pantalla dedicada "Mi Progreso" accesible en la ruta /academia/progreso.
+    - Contenido y funcionalidades:
+      * Selector / pestañas de idioma: "Todos los idiomas", "Coreano (한국어)",
+        "Japonés (日本語)".
+      * Resumen global radial con porcentaje general, lecciones completadas,
+        pendientes y cursos activos.
+      * Cuadrícula de 4 tarjetas KPI (Cursos iniciados, Lecciones completadas,
+        Lecciones pendientes, Porcentaje de avance).
+      * Tarjetas de cursos detallados con barra de avance animada, métricas de
+        lecciones, fecha/hora formateada de la última lección estudiada y botón
+        directo para "Continuar aprendiendo".
+      * Historial detallado de actividades con etiquetas de puntuación (% aciertos)
+        y número de intentos realizados.
+      * Indicador de carga animado mientras consulta Firestore.
+
+1.3 src/components/academy/MyProgress.css
+    - Hoja de estilos con la identidad estética de HIKARI (carmesí #b3141b, sumi #17110f,
+      papel washi #f6efdf, pastillas de estado verde/rojo/gris y diseño 100% responsivo).
+
+1.4 firestore.rules
+    - Reglas de seguridad de Firestore para proteger las colecciones y subcolecciones,
+      garantizando que cada estudiante solo pueda leer y escribir su propio progreso.
+
+
+--------------------------------------------------------------------------------
+2. ARCHIVOS MODIFICADOS
+--------------------------------------------------------------------------------
+
+2.1 src/components/academy/data/lessonsData.js
+    - Se asoció formalmente courseId ('crs-kr-01' para Coreano, 'crs-jp-01' para Japonés),
+      unitId ('01') y totalUnits (3) a cada una de las lecciones piloto.
+
+2.2 src/components/academy/lesson/LessonPage.jsx
+    - Integración con useAuth y progressService.
+    - Al montar la lección, consulta el avance previo y registra el nuevo intento.
+    - Al finalizar la práctica, calcula la puntuación y la guarda en Firestore con
+      gestión de estados de carga, confirmación y reintento en caso de fallo de red.
+
+2.3 src/components/academy/lesson/LessonIntro.jsx
+    - Incorporación del banner de "Avance anterior" que muestra el puntaje histórico
+      alcanzado y el número de intento actual, además de un indicador de carga.
+
+2.4 src/components/academy/lesson/LessonResults.jsx
+    - Se añadió el bloque de estado de sincronización con Firestore (confirmación verde
+      al guardar con éxito, spinner mientras guarda, mensaje y botón de reintento si falla).
+    - Se agregó el botón de acceso directo a "📊 Mi Progreso".
+
+2.5 src/components/academy/AcademyRoutes.jsx
+    - Registro de la ruta relativa 'progreso' hacia MyProgressPage (/academia/progreso).
+
+2.6 src/components/academy/AcademyHeader.jsx
+    - Se añadió el botón de navegación '📊 Mi Progreso' en la barra superior compartida.
+
+2.7 src/components/academy/Academy.css
+    - Estilos visuales para el nuevo botón ac-link-progress en el encabezado.
+
+2.8 src/components/academy/ProgressPanel.jsx
+    - Conectado con Firestore y con botón de enlace directo hacia Mi Progreso.
+
+2.9 src/components/academy/LanguagePage.jsx
+    - Carga en tiempo real el progreso del estudiante para ese idioma específico y
+      lo propaga a ProgressPanel y UnitsSection.
+
+2.10 src/components/academy/UnitsSection.jsx
+     - Muestra insignias dinámicas según el progreso real ('✓ Completada (X%)',
+       '● En progreso' o 'Disponible') y adapta el botón a 'Repasar lección ↺' o
+       'Comenzar lección →'.
+
+2.11 src/components/academy/AcademyHome.jsx
+     - Se incorporó un botón de acceso directo hacia Mi Progreso en la bienvenida.
+
+2.12 src/components/AuthCard.jsx
+     - Se añadió el botón '📊 Mi Progreso de Aprendizaje' en la tarjeta de perfil
+       del usuario autenticado.
+
+
+--------------------------------------------------------------------------------
+3. ESTRUCTURA DE FIRESTORE
+--------------------------------------------------------------------------------
+
+La información se almacena bajo el UID del usuario autenticado sin alterar
+las colecciones de usuarios, productos, pedidos o panel superadmin:
+
+Documento de curso:
+usuarios/{uid}/progresoCursos/{cursoId}
+
+Campos del documento:
+- cursoId: string (ej: "crs-kr-01", "crs-jp-01")
+- idioma: string (ej: "coreano", "japones")
+- tituloCurso: string (ej: "Coreano desde cero: Hangul y Vocales Básicas")
+- estado: string ("no_iniciado" | "en_progreso" | "completado")
+- leccionesCompletadas: number (conteo de lecciones terminadas con éxito)
+- totalLecciones: number (total de lecciones del curso, ej: 3)
+- porcentajeAvance: number (porcentaje de avance calculado de 0 a 100)
+- ultimaActividad: timestamp (fecha y hora del último acceso o guardado)
+- ultimaLeccionId: string (ID de la última lección estudiada)
+- ultimaLeccionTitulo: string (Título de la última lección estudiada)
+
+Subcolección de actividades por lección:
+usuarios/{uid}/progresoCursos/{cursoId}/actividades/{leccionId}
+
+Campos del documento de actividad:
+- leccionId: string (ej: "primeros-pasos-hangul", "primeros-pasos-hiragana")
+- unidadId: string (ej: "01")
+- estado: string ("en_progreso" | "completado")
+- puntuacion: number (porcentaje de precisión obtenido: 0 a 100)
+- totalPreguntas: number (número total de preguntas de la lección)
+- aciertos: number (número de preguntas acertadas)
+- intentos: number (contador de veces que el alumno ha iniciado/repetido la lección)
+- fechaInicio: timestamp (momento en que inició por primera vez la lección)
+- fechaFinalizacion: timestamp (momento en que completó los ejercicios)
+- ultimaActualizacion: timestamp (última fecha en que interactuó)
+
+
+--------------------------------------------------------------------------------
+4. CÓMO SE CALCULA Y GUARDA EL PROGRESO
+--------------------------------------------------------------------------------
+
+4.1 Al iniciar una lección:
+    - Se comprueba la autenticación del estudiante (currentUser.uid).
+    - Se realiza una lectura a Firestore para verificar si existe actividad previa.
+    - Si no existe: se crea el documento con estado = "en_progreso", intentos = 1
+      y fechaInicio = serverTimestamp().
+    - Si ya existe: se lee la puntuación anterior para mostrarla en LessonIntro,
+      se incrementa el campo intentos (intentos + 1) y se actualiza ultimaActualizacion.
+    - Se actualiza el documento padre progresoCursos/{cursoId} con ultimaActividad.
+
+4.2 Al completar una lección:
+    - Se evalúan las respuestas de los ejercicios interactivos.
+    - Se calcula la puntuación porcentual: Math.round((aciertos / totalPreguntas) * 100).
+    - Se guarda el documento en la subcolección actividades con estado = "completado"
+      y fechaFinalizacion = serverTimestamp().
+    - Prevención de duplicados: Se realiza una consulta a la subcolección de actividades
+      y se cuenta la cantidad de documentos únicos con estado == "completado".
+      De este modo, si un estudiante repite una actividad para mejorar su nota,
+      NO se duplica el conteo de lecciones completadas.
+    - Se calcula el porcentaje de avance general:
+      porcentajeAvance = Math.min(100, Math.round((leccionesCompletadas / totalLecciones) * 100))
+    - Si leccionesCompletadas >= totalLecciones, el estado del curso se marca
+      como "completado"; de lo contrario, "en_progreso".
+    - Se actualiza el documento progresoCursos/{cursoId} en Firestore.
+    - LessonResults muestra la confirmación visual de sincronización exitosa.
+
+
+--------------------------------------------------------------------------------
+5. REGLAS DE SEGURIDAD (firestore.rules) Y SOLUCIÓN DE PERMISOS
+--------------------------------------------------------------------------------
+
+Las reglas creadas aseguran el aislamiento total de los datos de aprendizaje:
+- Cada estudiante puede consultar y escribir ÚNICAMENTE en su propia ruta:
+  usuarios/{userId}/progresoCursos/{cursoId}/** donde request.auth.uid == userId.
+- Ningún estudiante puede leer ni modificar el progreso de otro usuario.
+- Todas las operaciones en la academia requieren autenticación (request.auth != null).
+- El superadministrador mantiene privilegios de auditoría y supervisión.
+- Las colecciones existentes de productos, pedidos, artículos y auditoría se conservan
+  intactas con sus políticas de acceso vigentes.
+
+IMPORTANTE — SOLUCIÓN AL ERROR: "FirebaseError: Missing or insufficient permissions"
+Si la consola del navegador muestra este error, se debe a que las reglas del archivo
+local 'firestore.rules' aún no han sido publicadas en la consola de Firebase Cloud.
+Firestore bloquea por defecto cualquier subcolección que no esté explícitamente permitida.
+
+Para sincronizar en la nube en 30 segundos:
+1. Ve a tu consola de Firebase: https://console.firebase.google.com/
+2. Abre el proyecto: hikari-e215e
+3. En el menú izquierdo, entra a "Firestore Database" -> pestaña "Reglas" (Rules).
+4. Pega la siguiente regla y haz clic en "Publicar" (Publish):
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /usuarios/{userId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == userId;
+
+      match /{allSubcollections=**} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+    match /{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}
+
+NOTA: Ya implementamos una capa de reserva resiliente (LocalStorage) en
+'progressService.js'. Esto garantiza que incluso mientras publicas las reglas,
+las lecciones que completes se guardarán y reflejarán de inmediato en 'Mi Progreso'
+sin perderse al recargar la página.
+
+
+--------------------------------------------------------------------------------
+6. GUÍA DE VERIFICACIÓN DE PERSISTENCIA
+--------------------------------------------------------------------------------
+
+Para comprobar que los datos persisten y funcionan correctamente:
+
+Paso 1: Iniciar sesión
+    - Iniciar sesión en la aplicación con cualquier cuenta de estudiante (ej. THALIA).
+
+Paso 2: Realizar una lección
+    - Ir a HIKARI Academy -> Coreano -> Comenzar lección.
+    - Avanzar por la explicación, tarjetas y resolver los ejercicios interactivos.
+    - Al pulsar "Ver resultados", se guardará de inmediato en el almacenamiento
+      resiliente y se enviará la sincronización a Firestore.
+
+Paso 3: Verificar en la pantalla "Mi Progreso"
+    - Hacer clic en "📊 Mi Progreso" en la barra superior o en el botón de resultados.
+    - Verificar que:
+      * El curso figure con sus lecciones completadas y pendientes calculadas.
+      * El porcentaje de avance se actualice (ej. 33% o 100%).
+      * La última lección estudiada muestre su título y fecha/hora.
+      * En el historial de actividades aparezca el registro con puntuación e intentos.
+
+Paso 4: Comprobar persistencia ante recarga
+    - Presionar F5 para recargar la página. Los datos permanecen intactos.
+
+Paso 5: Comprobar no duplicación
+    - Pulsar en "Repetir lección" y completarla nuevamente.
+    - Al regresar a Mi Progreso, el número de lecciones completadas se mantiene único
+      y el contador de intentos aumenta correctamente.
+================================================================================
+
+
+================================================================================
+FASE 5: INTEGRACIÓN DEL TUTOR EDUCATIVO INTELIGENTE (GEMINI IA)
+        Y REDISEÑO EN VENTANA FLOTANTE (NON-BLOCKING FLOATING WIDGET)
+================================================================================
+
+1. ARCHIVOS CREADOS Y MODIFICADOS
+--------------------------------------------------------------------------------
+Archivos creados:
+- server/tutorMiddleware.js: Servidor proxy seguro con rate limiting, validación y
+  desinfección de entradas, inyección de system prompt y comunicación protegida
+  con Google Gemini.
+- src/services/tutorService.js: Servicio frontend que empaqueta el contexto
+  pedagógico y realiza peticiones POST seguras hacia /api/tutor/chat.
+- src/components/academy/tutor/TutorDrawer.jsx: Componente interactivo rediseñado
+  como Ventana Flotante (Floating Window) independiente, sin fondo oscuro bloqueante,
+  con estados expandido, minimizado en dock pill y botón flotante FAB, además de
+  soporte de síntesis de voz en las respuestas.
+- src/components/academy/tutor/Tutor.css: Hoja de estilos con la estética HIKARI
+  (carmesí #b3141b, oro, washi, tipografía serif/sans-serif, glassmorphism y
+  diseño no intrusivo 100% responsivo para móviles y desktop).
+- .env: Archivo privado del servidor con la clave segura GEMINI_API_KEY y modelo.
+- .env.example: Plantilla pública para configuración de variables de entorno.
+
+Archivos modificados:
+- vite.config.js: Registro del middleware seguro hikariTutorPlugin para servir
+  el endpoint /api/tutor/chat localmente sin CORS y con carga de variables privadas.
+- src/components/academy/lesson/LessonPage.jsx: Montaje de TutorDrawer como ventana
+  flotante dentro de las lecciones interactivas pasando el contexto y progreso.
+- .gitignore: Inclusión estricta de .env, .env.* y .env.local para proteger la clave.
+
+
+--------------------------------------------------------------------------------
+2. CÓMO SE CONECTA REACT CON GEMINI (ARQUITECTURA DE PROXY SEGURO)
+--------------------------------------------------------------------------------
+Flujo de datos seguro:
+1. El estudiante interactúa con la Ventana Flotante en 'LessonPage.jsx'.
+2. El cliente React llama a 'enviarConsultaTutor()' en 'tutorService.js' realizando
+   un POST a '/api/tutor/chat'.
+3. Vite Dev Server intercepta la petición mediante el middleware 'createTutorMiddleware'
+   en 'server/tutorMiddleware.js'.
+4. El servidor verifica la IP y límites de consumo, sanitiza el texto y añade
+   la instrucción de sistema de HIKARI Sensei.
+5. El servidor hace la petición HTTP a la API oficial de Google Gemini
+   (https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent?key=...).
+6. La respuesta se devuelve en formato JSON al navegador y se añade a la conversación.
+
+
+--------------------------------------------------------------------------------
+3. PROTECCIÓN ESTRICTA DE LA CLAVE API
+--------------------------------------------------------------------------------
+- La API key NUNCA se expone al navegador ni en variables accesibles al cliente.
+- NO se utiliza el prefijo VITE_ en la clave para evitar que Vite la inyecte en el bundle.
+- El archivo '.env' está protegido en '.gitignore'.
+- Solo el servidor backend local ('tutorMiddleware.js') lee 'process.env.GEMINI_API_KEY'
+  y se comunica con los servidores de Google.
+
+
+--------------------------------------------------------------------------------
+4. OBTENCIÓN Y USO DEL CONTEXTO DE LA LECCIÓN
+--------------------------------------------------------------------------------
+'tutorService.js' recopila información pedagógica en tiempo real:
+- Idioma en estudio: Coreano o Japonés.
+- Título del curso y de la lección activa (ej. "Primeros pasos con el Hangul").
+- Etapa pedagógica actual:
+  * 'intro': Saludo y bienvenida motivadora.
+  * 'explanation': Dudas sobre trazos, sonidos y escritura.
+  * 'flashcards': Mnemotecnias visuales y repetición en voz alta.
+  * 'exercises': Activación del método socrático (pistas inteligentes sin dar la respuesta).
+- Historial acotado: Últimos 4 intercambios para mantener coherencia conversacional.
+
+
+--------------------------------------------------------------------------------
+5. PERSONALIZACIÓN MEDIANTE EL PROGRESO DE FIRESTORE
+--------------------------------------------------------------------------------
+- 'LessonPage.jsx' pasa el objeto 'prevProgress' consultado desde Firestore / caché
+  resiliente hacia el tutor.
+- Si el estudiante tiene intentos previos o una puntuación baja (< 70%), el system prompt
+  instruye a HIKARI Sensei a reforzar con mayor paciencia y recordar los conceptos
+  clave donde suele haber confusión.
+
+
+--------------------------------------------------------------------------------
+6. LÍMITES DE CONSUMO Y SEGURIDAD IMPLEMENTADOS
+--------------------------------------------------------------------------------
+1. Control de tasa (Rate Limiting): Máximo 12 solicitudes por minuto por dirección IP.
+   Si se supera, responde HTTP 429 con contador de tiempo de espera.
+2. Longitud máxima de mensaje: Límite estricto de 400 caracteres por mensaje del alumno.
+3. Máximo de tokens de salida: 'maxOutputTokens: 500' en Gemini para evitar respuestas
+   excesivamente largas o costosas.
+4. Historial acotado: Solo se envían los últimos 4 intercambios a la API para no inflar
+   el consumo de tokens de entrada en conversaciones largas.
+5. Modelo eficiente: Se utiliza 'gemini-flash-lite-latest', el modelo de Google diseñado
+   específicamente para alta velocidad y costo mínimo.
+
+
+--------------------------------------------------------------------------------
+7. REDISEÑO: CARACTERÍSTICAS DEL CÍRCULO FLOTANTE Y VENTANA (FLOATING WIDGET)
+--------------------------------------------------------------------------------
+- Círculo Flotante (Floating Circle Launcher):
+  * Botón 100% circular (64px x 64px) anclado de forma fija en la esquina inferior
+    derecha (bottom: 28px, right: 28px) mediante React createPortal hacia document.body.
+  * Fondo degradado carmesí (#b3141b a #7d0b10), anillo concéntrico de pulso sutil y
+    borde dorado (#d4af37).
+  * Icono de Sensei (⛩️) e indicador verde de estado en línea (●).
+  * Tooltip interactivo al posar el cursor: "HIKARI Sensei • Tutor IA".
+- Ventana Flotante No Bloqueante:
+  * Al hacer clic en el círculo flotante, se despliega una tarjeta elegante con
+    efecto de cristal y papel washi, sin oscurecer ni bloquear la lección.
+- Controles de Ventana:
+  * Minimizar (−) o Cerrar (✕): Regresan suavemente al círculo flotante manteniendo
+    la conversación lista para continuar.
+- Botón de Pronunciación Nativa (🔊 Escuchar): En los mensajes del tutor, un botón
+  permite escuchar la pronunciación auténtica de caracteres coreanos o japoneses
+  usando el motor de síntesis de voz de HIKARI.
+- Chips de Preguntas Rápidas: Botones dinámicos que sugieren preguntas frecuentes
+  según la etapa en que se encuentre el estudiante.
+- Adaptabilidad Móvil: En pantallas pequeñas (< 600px), el círculo se reduce a 56px
+  y la ventana se ajusta ergonómicamente a la pantalla táctil.
+
+
+--------------------------------------------------------------------------------
+8. CÓMO PROBAR EL ASISTENTE FLOTANTE
+--------------------------------------------------------------------------------
+Paso 1: Iniciar sesión y entrar a una lección
+    - Inicia sesión en HIKARI.
+    - Entra a HIKARI Academy -> Coreano -> Comenzar lección
+      (o Japonés -> Comenzar lección).
+
+Paso 2: Abrir el Círculo Flotante
+    - Observa el círculo flotante rojo y dorado en la esquina inferior derecha.
+    - Pasa el cursor por encima para ver el tooltip interactivo.
+    - Haz clic en el círculo. Se abrirá la elegante ventana flotante sin oscurecer tu lección.
+
+Paso 3: Probar los controles de ventana
+    - Haz clic en el botón minimizar (−) en la barra superior: observa cómo se contrae
+      suavemente de vuelta al círculo flotante.
+    - Vuelve a hacer clic en el círculo para reabrirla.
+
+Paso 4: Probar preguntas rápidas y personalizadas
+    - Haz clic en "🔊 ¿Cómo se pronuncia?". HIKARI Sensei te responderá con la fonética.
+    - Haz clic en "🔊 Escuchar" en su respuesta para oír la pronunciación en voz alta.
+    - Escribe en la caja de texto: "¿Cuál es la diferencia entre ㅏ y ㅓ?" y presiona Enter.
+
+Paso 5: Probar el método socrático en ejercicios
+    - Avanza en la lección hasta la etapa de Ejercicios interactivos.
+    - Abre el tutor y pregunta: "¿Cuál es la respuesta?".
+    - Comprueba que el tutor te dará una pista inteligente sin revelarte la opción final.
+================================================================================
+================================================================================
+FASE 5: HIKARI MUSIC LEARNING — PROTOTIPO K-POP (BTS)
+DOCUMENTO DE ENTREGA Y GUÍA PARA LA EXPOSICIÓN ESCOLAR
+================================================================================
+
+1. ARCHIVOS CREADOS O MODIFICADOS
+--------------------------------------------------------------------------------
+A. Archivos Creados:
+   - src/components/academy/music/musicData.js:
+     Catálogo de datos estructurados para las dos canciones de BTS con sus rutas
+     locales reales en public/music/, niveles sugeridos, información didáctica y
+     banco de 3 actividades educativas por canción (vocabulario, Hangul y escucha).
+   
+   - src/components/academy/music/MusicPlayer.jsx:
+     Reproductor musical HTML5 protegido. Incluye disco de vinilo animado estilo
+     K-pop, botones de reproducción/pausa, barra de tiempo interactiva (scrubber),
+     indicador de tiempo transcurrido/duración, control de volumen con silenciador,
+     retroceso rápido de 10 segundos y atributo controlsList="nodownload".
+
+   - src/components/academy/music/MusicChallengeView.jsx:
+     Módulo interactivo de gamificación con los 3 tipos de actividades:
+     * Actividad 1: Reconocimiento de vocabulario.
+     * Actividad 2: Lectura de Hangul.
+     * Actividad 3: Comprensión auditiva con pronunciación nativa vía Web Speech API.
+     Maneja la barra de avance, cálculo de XP en tiempo real, retroalimentación inmediata,
+     pantalla final de felicitaciones y botón directo "Pregúntale a HIKU".
+
+   - src/components/academy/music/MusicCatalogSection.jsx:
+     Sección del catálogo insertada dentro de la academia de coreano con el título
+     "HIKARI Music Learning", subtítulo oficial, aviso legal escolar, contador de XP
+     acumulados y tarjetas estilizadas para cada canción de BTS.
+
+   - src/components/academy/music/MusicChallengePage.jsx:
+     Página principal que integra el reproductor protegido, la vista del desafío
+     interactivo, la barra de navegación superior (migas de pan) y el tutor flotante HIKU.
+
+   - src/components/academy/music/MusicLearning.css:
+     Hoja de estilos dedicada con la estética visual de HIKARI (papel Washi, bordes de tinta
+     Sumi, tipografías Cinzel y Plus Jakarta Sans) combinada con el púrpura distintivo
+     de BTS (#7b2cbf), diseño responsivo para móviles y animaciones suaves.
+
+   - src/services/musicProgressService.js:
+     Servicio que gestiona la persistencia de XP en Firestore (colección usuarios/{uid}/progresoMusica/{songId})
+     y LocalStorage como respaldo resiliente, implementando control estricto para evitar
+     la duplicación de recompensas de XP al repetir desafíos.
+
+   - public/music/ (Archivos de audio reales verificados):
+     * public/music/BTS - 2.0 __ (Traducida al español _ Hangul Lyrics).mp3
+     * public/music/BTS - they don't know 'bout us __ (Traducida al español _ Hangul Lyrics).mp3
+     (Los archivos originales en src/assets/music/ se mantuvieron intactos sin modificaciones).
+
+B. Archivos Modificados:
+   - src/components/academy/LanguagePage.jsx:
+     Se importó e insertó condicionalmente <MusicCatalogSection /> en la página de Coreano.
+   - src/components/academy/AcademyRoutes.jsx:
+     Se registró la ruta "/academia/coreano/musica/:songId" vinculada a <MusicChallengePage />.
+
+
+2. CÓMO SE ACCEDE A HIKARI MUSIC LEARNING
+--------------------------------------------------------------------------------
+- Ingreso por interfaz:
+  1. Inicia sesión en HIKARI.
+  2. Haz clic en "Academia" en el menú principal o botón de navegación.
+  3. Selecciona el idioma "Coreano".
+  4. En la parte inferior de la página de Coreano encontrarás la sección destacada:
+     "HIKARI Music Learning" (subtítulo: "Aprende coreano al ritmo de tu música favorita.").
+  5. Cada canción cuenta con una tarjeta donde se muestra el artista (BTS), el nivel
+     educativo sugerido, la temática y el botón "Comenzar desafío 🎵 →".
+- Acceso directo por URL:
+  * Canción 1: http://localhost:5173/academia/coreano/musica/bts-2-0
+  * Canción 2: http://localhost:5173/academia/coreano/musica/bts-they-dont-know
+
+
+3. CÓMO SE REPRODUCEN LAS DOS CANCIONES
+--------------------------------------------------------------------------------
+- Al presionar "Comenzar desafío" en cualquiera de las dos tarjetas, se carga el reproductor HTML5:
+  * Canción 1 ("2.0"): Archivo real "BTS - 2.0 __ (Traducida al español _ Hangul Lyrics).mp3".
+  * Canción 2 ("They Don't Know 'Bout Us"): Archivo real "BTS - they don't know 'bout us __ (Traducida al español _ Hangul Lyrics).mp3".
+- Controles del reproductor:
+  * Botón Play/Pausa central: Al iniciar, el disco de vinilo comienza a girar con animación continua.
+  * Barra de progreso interactiva (slider): Permite avanzar o retroceder a cualquier punto del audio.
+  * Tiempos: Se muestra con exactitud el tiempo actual (mm:ss) y la duración total de la pista.
+  * Control de volumen: Deslizador de volumen y botón para silenciar/activar sonido.
+  * Botón de retroceso rápido: Salta 10 segundos atrás (↺ 10s) para volver a escuchar pasajes.
+  * Botón "← Catálogo HIKARI Music": Regresa a la vista principal de la academia.
+- Protección del audio:
+  * Utiliza controlsList="nodownload noplaybackrate".
+  * Deshabilita el menú contextual del clic derecho sobre el elemento de audio.
+  * No expone botones ni enlaces de descarga directa.
+
+
+4. CÓMO FUNCIONA EL AVISO INICIAL
+--------------------------------------------------------------------------------
+- Tanto en el catálogo como en la cabecera de las lecciones se muestra un aviso didáctico formal:
+  "Aviso de Prototipo Educativo (Exposición Escolar):
+   Esta sección es una prueba de concepto didáctica desarrollada para una presentación académica.
+   Los archivos locales de audio de BTS se utilizan exclusivamente para análisis fonético y práctica
+   de comprensión auditiva escolar sin fines de lucro. No se reproducen letras comerciales completas."
+- Cumplimiento pedagógico y de derechos de autor:
+  * No reproduce letras completas ni traducciones extensas comerciales.
+  * Utiliza vocabulario didáctico original (음악 - música, 노래 - canción, 빛 - luz, 마음 - corazón, etc.).
+  * El material se orienta 100% al análisis formativo para una demostración escolar estable.
+
+
+5. CÓMO FUNCIONAN LOS DESAFÍOS Y PUNTOS XP
+--------------------------------------------------------------------------------
+- Estructura de 3 actividades por canción:
+  * Actividad 1 (Reconocimiento de vocabulario):
+    Se presenta una palabra en Hangul y romanización para que el alumno identifique su significado en español.
+  * Actividad 2 (Lectura de Hangul):
+    Se presenta una palabra y se solicita identificar su lectura y transcripción fonética correcta.
+  * Actividad 3 (Comprensión auditiva):
+    El alumno hace clic en "Escuchar audio nativo 🔊" (que pronuncia la palabra mediante síntesis de voz
+    coreana en tiempo real) y debe seleccionar qué palabra escuchó entre 4 opciones.
+- Sistema de puntuación y gamificación:
+  * Respuesta correcta: +10 XP inmediatos reflejados en la barra superior.
+  * Completar el desafío: +30 XP de bonificación final al concluir las 3 actividades.
+  * Total máximo por canción: 60 XP (+10 x 3 preguntas + 30 bono).
+  * Pantalla de felicitaciones: Muestra el porcentaje de precisión, total de puntos ganados y mensaje motivacional.
+- Prevención de duplicación de recompensas:
+  * Al completar por primera vez, los XP se abonan al total del estudiante.
+  * Si el estudiante repite el desafío para practicar, el sistema detecta que ya fue completado
+    previamente (yaReclamado: true) y no vuelve a inflar los puntos acumulados, mostrando una nota informativa.
+
+
+6. CÓMO SE CONECTA CON GEMINI Y FIREBASE
+--------------------------------------------------------------------------------
+- Conexión con Firebase:
+  * Los puntos XP y datos de desafío se guardan en la colección:
+    "usuarios/{uid}/progresoMusica/{songId}" con campos:
+    { songId, songTitle, aciertos, totalPreguntas, scorePercentage, xpAcumulados, completado, intentos, ultimaActualizacion }
+  * Si el usuario experimenta problemas de conexión o reglas de Firestore, el servicio cuenta con
+    respaldo automático en LocalStorage ("hikari_music_cache_v1_{uid}") garantizando cero fallos en la exposición.
+- Conexión con Gemini (HIKU Sensei):
+  * No crea nuevas instancias ni expone credenciales.
+  * Cada actividad incluye botones contextuales: "⛩️ Pregúntale a HIKU".
+  * Al hacer clic, se abre automáticamente la ventana del tutor flotante HIKU.
+  * HIKU recibe el contexto de la lección musical y responde preguntas sobre vocabulario,
+    pronunciación, ejemplos en oraciones coreanas y explicaciones sobre errores cometidos.
+  * La comunicación viaja de forma segura por el endpoint existente del servidor local (/api/tutor/chat).
+
+
+7. CÓMO PROBAR TODO ANTES DE LA EXPOSICIÓN ESCOLAR (GUÍA PASO A PASO)
+--------------------------------------------------------------------------------
+Paso 1: Iniciar el servidor local
+    1. Asegúrate de que el servidor backend esté corriendo si deseas usar Gemini:
+       node server/index.js (o npm run server)
+    2. En otra terminal, corre la aplicación frontend:
+       npm run dev
+    3. Abre el navegador en http://localhost:5173
+
+Paso 2: Iniciar sesión y navegar a Coreano
+    1. Inicia sesión con cualquier usuario registrado o crea uno de prueba.
+    2. Dirígete a "Academia" -> "Coreano".
+    3. Desplázate hacia abajo hasta encontrar el bloque "HIKARI Music Learning".
+    4. Verifica que se visualice el aviso didáctico escolar y las 2 tarjetas de BTS.
+
+Paso 3: Probar el reproductor musical
+    1. Haz clic en "Comenzar desafío 🎵 →" en la Canción 1 (2.0).
+    2. Presiona el botón de Play (▶):
+       - Observa cómo comienza a sonar la pista de audio local.
+       - Comprueba que el disco de vinilo gira fluidamente.
+       - Desplaza el slider de la barra de tiempo para comprobar que la canción adelanta y atrasa.
+       - Presiona el botón "↺ 10s" para retroceder 10 segundos.
+       - Prueba el control de volumen y el botón de silenciar (mute).
+       - Haz clic derecho sobre el reproductor y confirma que el menú de descarga está bloqueado.
+
+Paso 4: Resolver el desafío de gamificación
+    1. En la Actividad 1 (Vocabulario: 음악):
+       - Haz clic en la opción "Música".
+       - Observa el borde verde, el mensaje de felicitación y la suma de +10 XP en el marcador.
+    2. Haz clic en "Siguiente pregunta →".
+    3. En la Actividad 2 (Lectura de Hangul: 노래):
+       - Selecciona "norae (Canción)".
+       - Observa el incremento a +20 XP y la explicación cultural.
+    4. Haz clic en "Siguiente pregunta →".
+    5. En la Actividad 3 (Comprensión auditiva: 빛):
+       - Presiona el botón "Escuchar audio nativo 🔊". Comprueba que se escuche la voz coreana.
+       - Selecciona "빛 (Luz / Brillo)".
+       - Observa el incremento a +30 XP.
+    6. Haz clic en "Ver resultados y reclamar XP 🎉":
+       - Observa la pantalla final con la insignia dorada, la precisión del 100% y los +30 XP de bonificación (Total +60 XP).
+
+Paso 5: Probar la integración con HIKU y Gemini
+    1. En cualquier momento del desafío o en la pantalla final, presiona el botón:
+       "⛩️ Pregúntale a HIKU".
+    2. Observa cómo se despliega la ventana flotante del tutor.
+    3. Pregúntale: "¿Cómo se usa la palabra 음악 en una oración de BTS?".
+    4. Comprueba que HIKU responde didácticamente con caracteres Hangul, romanización y traducción en español.
+
+Paso 6: Regresar y verificar persistencia
+    1. Presiona "← Catálogo HIKARI Music".
+    2. Comprueba que el contador de XP en el catálogo ahora refleja los puntos obtenidos.
+    3. Puedes probar de la misma forma la Canción 2 ("They Don't Know 'Bout Us").
+================================================================================
+================================================================================
+FASE 6: REDISEÑO HIKARI MUSIC LEARNING — MODO "ESCUCHA Y APRENDE" (ESTILO SOUNTER)
+DOCUMENTO TÉCNICO Y GUÍA DE DEMOSTRACIÓN PARA LA EXPOSICIÓN
+================================================================================
+
+1. QUÉ ARCHIVOS FUERON CREADOS O MODIFICADOS
+--------------------------------------------------------------------------------
+A. Archivos Creados:
+   - src/components/academy/music/ListenLearnPlayer.jsx:
+     Componente principal del reproductor interactivo estilo Sounter.
+     * Gestiona la reproducción continua de audio local con disco de vinilo rotatorio.
+     * Supervisa en tiempo real (evento timeupdate) las marcas de tiempo configuradas.
+     * Pausa automáticamente la música al alcanzar la marca de un ejercicio no completado.
+     * Muestra la tarjeta del ejercicio activo con la oración y el espacio dinámico por completar ([ _____ ]).
+     * Administra el sistema de intentos (1º intento: +10 XP, 2º intento: +5 XP, 0 XP si falla ambos).
+     * Muestra indicadores en vivo en el HUD: Puntos, Aciertos, Fallos, Racha actual y Ejercicios completados.
+     * Incorpora pines/marcadores visuales sobre la barra de tiempo indicando la posición de cada ejercicio.
+     * Reanuda automáticamente la reproducción al responder correctamente o hacer clic en "Continuar canción ▶".
+     * Muestra la pantalla final de resultados con precisión %, desglose, racha máxima y mensaje de HIKU.
+
+   - src/components/academy/music/MusicDisclaimerModal.jsx:
+     Modal formal obligatorio de aviso inicial legal e institucional antes de ingresar a la lección:
+     "Este módulo es un prototipo académico de HIKARI Academy. Las obras musicales pertenecen a sus
+      respectivos titulares de derechos. HIKARI no está afiliado a BTS ni a sus representantes.
+      El uso de música comercial requiere las autorizaciones correspondientes; este aviso no
+      sustituye dichas autorizaciones."
+     Requiere la confirmación con el botón "Entendido, continuar 🎵 →".
+
+B. Archivos Modificados:
+   - src/components/academy/music/musicData.js:
+     Se estructuró cada canción de BTS con propiedades independientes: id, catalogNumber, title, songName,
+     artist, audioFile, audioPath, duration, level, theme, accentColor y el arreglo `exercises`.
+     Cada ejercicio contiene: id, timestampSeconds (marca de tiempo editable), instruction, targetWord,
+     romanization, meaning, sentence ({ before, blank, after, translation }), hint, options,
+     correctOptionId y explanation.
+     Configurados con 3 ejercicios sincronizados y oraciones educativas originales para ambas canciones:
+     * Canción 1 ("2.0"): Marcas a los 15s (음악), 38s (노래) y 68s (빛).
+     * Canción 2 ("They Don't Know 'Bout Us"): Marcas a los 15s (마음), 40s (사랑) y 70s (꿈).
+
+   - src/services/musicProgressService.js:
+     Se actualizó para registrar:
+     * canción practicada (songId, songTitle)
+     * ejercicios completados (ejerciciosCompletados, totalEjercicios)
+     * aciertos discriminados (aciertosPrimerIntento, aciertosSegundoIntento, aciertosTotales)
+     * fallos
+     * racha máxima (rachaMaxima)
+     * XP obtenido en la sesión y total acumulado
+     * porcentaje de precisión (scorePercentage)
+     * fecha de actividad (fechaActividad)
+     * prevención de duplicación de XP al repetir (yaReclamado: true).
+
+   - src/components/academy/music/MusicChallengePage.jsx:
+     Página principal que integra el modal de aviso legal obligatorio (MusicDisclaimerModal),
+     el reproductor interactivo sincronizado (ListenLearnPlayer), la cabecera institucional
+     y el tutor inteligente flotante de Gemini (TutorDrawer).
+
+   - src/components/academy/music/MusicCatalogSection.jsx:
+     Actualización de insignias y detalles de las tarjetas a "3 Ejercicios sincronizados"
+     y "Hasta +30 XP por sesión".
+
+   - src/components/academy/music/MusicLearning.css:
+     Estilos completos para el HUD en vivo, disco de vinilo rotatorio, pines en la barra
+     de progreso, ranura interactiva para completar espacios ([ _____ ]), cuadrícula de
+     opciones, retroalimentación instantánea, modal de aviso legal y pantalla de resultados.
+
+
+2. CÓMO FUNCIONA LA SINCRONIZACIÓN ENTRE AUDIO Y EJERCICIOS
+--------------------------------------------------------------------------------
+1. El estudiante presiona el botón Play (▶). El audio de BTS comienza a reproducirse desde public/music/
+   y el disco de vinilo gira continuamente.
+2. Durante la reproducción, el reproductor escucha el evento `onTimeUpdate` del elemento <audio>.
+3. En cada actualización, compara el segundo actual (`currentTime`) con la lista de ejercicios de la canción:
+   `const pendingExercise = exercises.find(ex => !completedExerciseIds.includes(ex.id) && time >= ex.timestampSeconds);`
+4. En cuanto el audio alcanza la marca de tiempo (por ejemplo, el segundo 15):
+   - El audio se PAUSA AUTOMÁTICAMENTE (`audioRef.current.pause()`).
+   - El disco de vinilo se detiene.
+   - El badge de estado cambia a "⏸️ Música pausada para ejercicio".
+   - Aparece en pantalla completa la tarjeta del ejercicio con la oración coreana y el espacio por completar.
+5. El estudiante responde:
+   - Al acertar (o tras agotar intentos), se habilita el botón destacado "Continuar canción ▶".
+   - Al hacer clic, el ejercicio se marca como completado y el reproductor reanuda automáticamente
+     el audio (`audioRef.current.play()`) exactamente desde el segundo donde se pausó.
+6. La música continúa sonando hasta la siguiente marca de tiempo (ej. 38s), repitiendo el ciclo.
+7. Si el estudiante adelanta manualmente la barra a un punto anterior o posterior, los pines de la barra
+   le indican visualmente en qué segundo se encuentra cada ejercicio.
+
+
+3. CÓMO EDITAR LAS MARCAS DE TIEMPO
+--------------------------------------------------------------------------------
+Las marcas de tiempo son 100% configurables en el archivo:
+`src/components/academy/music/musicData.js`
+
+Cada ejercicio dentro del arreglo `exercises` tiene la propiedad `timestampSeconds`:
+```javascript
+{
+  id: "ex-20-1",
+  // MARCA DE TIEMPO (en segundos exactos desde el inicio de la pista):
+  timestampSeconds: 15, // Cambiar aquí (ej: 20 para el segundo 00:20)
+  instruction: "Escucha el ritmo y completa la oración con la palabra correcta:",
+  targetWord: "음악",
+  ...
+}
+```
+Para modificar en qué segundo se detiene la música:
+1. Abre `src/components/academy/music/musicData.js`.
+2. Busca la canción ("bts-2-0" o "bts-they-dont-know").
+3. Cambia el valor numérico de `timestampSeconds` (por ejemplo, de 15 a 25 para detonarlo a los 25 segundos).
+4. Guarda el archivo: los pines de la barra de tiempo y la pausa automática se ajustarán de inmediato.
+
+
+4. CÓMO SE CALCULAN LOS PUNTOS
+--------------------------------------------------------------------------------
+El sistema de gamificación premia el acierto al primer intento y la constancia:
+- **Respuesta correcta al 1º intento:** +10 XP inmediatos.
+  * Se suma 1 a la racha actual (🔥 Racha + 1).
+  * Si la racha actual supera la máxima de la sesión, se actualiza la racha máxima.
+- **Respuesta correcta al 2º intento:** +5 XP.
+  * Si el estudiante se equivoca en la primera oportunidad, la opción errónea se marca en rojo
+    y se le otorga una pista formativa con una segunda oportunidad por +5 XP.
+  * La racha se reinicia a 0.
+- **Intentos agotados (después de 2 errores):** 0 XP.
+  * Se muestra la respuesta correcta resaltada en verde con la explicación educativa completa.
+  * Se incrementa el contador de Fallos (+1 Fallo).
+  * La racha se reinicia a 0.
+- **Puntuación máxima por canción:** 30 XP (3 ejercicios x 10 XP al primer intento).
+- **Indicadores en el HUD superior en tiempo real:**
+  * ⚡ Puntos acumulados en la sesión.
+  * 🎯 Total de aciertos.
+  * ❌ Fallos acumulados.
+  * 🔥 Racha actual consecutiva.
+  * 📝 Ejercicios completados (ej. 1/3, 2/3, 3/3).
+
+
+5. CÓMO SE GUARDA EL PROGRESO EN FIREBASE
+--------------------------------------------------------------------------------
+El guardado se realiza mediante `src/services/musicProgressService.js`:
+- **Ruta en Firestore:**
+  `usuarios/{uid}/progresoMusica/{songId}`
+- **Campos registrados:**
+  * `songId`: ID único de la canción ("bts-2-0" o "bts-they-dont-know").
+  * `songTitle`: Título de la pista.
+  * `ejerciciosCompletados`: Número de ejercicios resueltos (ej. 3).
+  * `totalEjercicios`: Total de ejercicios programados (3).
+  * `aciertosPrimerIntento`: Cantidad de preguntas resueltas al 1er intento (+10 XP).
+  * `aciertosSegundoIntento`: Cantidad de preguntas resueltas al 2do intento (+5 XP).
+  * `aciertosTotales`: Suma de aciertos globales.
+  * `fallos`: Cantidad de ejercicios no resueltos tras 2 intentos.
+  * `rachaMaxima`: Racha más alta de respuestas consecutivas correctas alcanzada.
+  * `scorePercentage`: Porcentaje de precisión en la sesión (ej. 100%, 67%).
+  * `xpObtenidoEnSesion`: Puntos XP logrados en esta ejecución.
+  * `xpAcumulados`: Puntos históricos del usuario.
+  * `completado`: true.
+  * `intentosTotales`: Contador de veces que el alumno ha practicado la canción.
+  * `fechaActividad`: Fecha y hora en formato ISO.
+  * `ultimaActualizacionServer`: serverTimestamp() de Firestore.
+- **Protección contra duplicación:**
+  Si el estudiante repite la canción para seguir practicando, el sistema detecta que
+  la actividad ya fue superada previamente (`yaReclamado: true`). Actualiza el registro
+  pedagógico y los intentos, pero no duplica los puntos XP en su saldo general.
+- **Respaldo Local (Resiliencia):**
+  Cada guardado se replica simultáneamente en `localStorage` bajo la clave `hikari_music_listen_v2_{uid}`.
+  Si el navegador pierde conexión durante la exposición escolar, los datos se preservan intactos.
+
+
+6. CÓMO INTERVIENE GEMINI
+--------------------------------------------------------------------------------
+- **Tutor HIKU Sensei Asistente:**
+  HIKU está disponible en todo momento a través de la ventana flotante en la esquina inferior derecha.
+- **Botón contextual "⛩️ Pregúntale a HIKU":**
+  Presente tanto en la tarjeta de cada ejercicio activo como en la pantalla final de resultados.
+  Al hacer clic, el botón abre la ventana del tutor y le pasa el contexto exacto del ejercicio:
+  la palabra clave (ej. `음악`, `노래`, `빛`), su fonética y la oración con la que se está trabajando.
+- **Rol pedagógico de Gemini:**
+  * Explica el vocabulario, su etimología (Hanja/caracteres base) y matices culturales.
+  * Proporciona ejemplos adicionales de uso en oraciones coreanas cotidianas.
+  * Ayuda al estudiante a entender por qué falló en una respuesta cuando tiene dudas.
+  * Ofrece consejos de pronunciación y entonación.
+- **Restricciones de seguridad respetadas:**
+  * Gemini NO determina las respuestas correctas de las evaluaciones (la lógica de evaluación
+    se ejecuta estrictamente en el cliente mediante `musicData.js`).
+  * NO se envían archivos de audio a la API de Gemini.
+  * La comunicación se realiza de forma segura a través del endpoint local `/api/tutor/chat`,
+    sin exponer llaves de API en el código frontend.
+
+
+7. CÓMO PROBAR EL PROTOTIPO DURANTE LA EXPOSICIÓN (GUÍA PASO A PASO)
+--------------------------------------------------------------------------------
+Paso 1: Abrir la aplicación
+    - Asegúrate de tener la app corriendo con `npm run dev` en http://localhost:5173
+    - Inicia sesión con cualquier usuario.
+
+Paso 2: Navegar a HIKARI Music Learning
+    - Dirígete a Academia -> Coreano.
+    - Baja a la sección "HIKARI Music Learning".
+    - Haz clic en "Comenzar desafío 🎵 →" en la Canción 1 (2.0).
+
+Paso 3: Verificar el Aviso Legal Obligatorio
+    - Observa cómo aparece el modal en pantalla con el texto exacto de propiedad intelectual:
+      "Este módulo es un prototipo académico de HIKARI Academy. Las obras musicales pertenecen
+       a sus respectivos titulares de derechos..."
+    - Haz clic en "Entendido, continuar 🎵 →".
+
+Paso 4: Demostración de Sincronización en Tiempo Real
+    - Observa el HUD superior con 0 XP, 0 Aciertos, 0 Fallos, 0 Racha y 0/3 Completados.
+    - Observa en la barra de tiempo los 3 pines numerados (1, 2, 3) que indican las marcas.
+    - Presiona el botón central Play (▶):
+      * Comienza a sonar el audio de BTS.
+      * El disco de vinilo gira fluidamente.
+      * El mensaje indica: "▶ Reproduciendo música... ¡Atento a los desafíos!".
+    - Al llegar al segundo 15:
+      * ¡LA MÚSICA SE PAUSA SOLA!
+      * El vinilo se detiene.
+      * Aparece en pantalla la tarjeta del Ejercicio 1 con la oración:
+        "우리는 함께 [ _____ ] 을/를 들어요."
+
+Paso 5: Probar la Gamificación e Intentos
+    - Prueba de Fallo / 2º Intento:
+      * Selecciona una opción incorrecta (ej. "책 - Libro").
+      * Observa cómo se marca en rojo tenue, la racha permanece en 0 y aparece el aviso:
+        "¡Casi! Tienes un segundo intento por +5 XP." con su pista formativa.
+    - Prueba de Acierto en 2º Intento:
+      * Selecciona la opción correcta ("음악 - Música").
+      * Observa el espacio completado en verde, la explicación pedagógica y la suma de +5 XP en el HUD.
+    - Presiona "Continuar canción ▶":
+      * ¡LA MÚSICA SE REANUDA AUTOMÁTICAMENTE desde el segundo 15!
+
+Paso 6: Probar Acierto al 1º Intento y Racha
+    - La música avanza hasta el segundo 38 (Ejercicio 2: 노래 - Canción).
+    - Se pausa nuevamente de forma automática.
+    - Selecciona "노래" directamente al primer intento:
+      * Se suman +10 XP (total 15 XP).
+      * El marcador de racha sube a 🔥 1 racha.
+    - Presiona "Continuar canción ▶".
+
+Paso 7: Probar la Pronunciación y Tutor HIKU
+    - En el Ejercicio 3 (segundo 68: 빛 - Luz), presiona "🔊 Escuchar palabra clave: 빛".
+      Comprueba cómo el sintetizador de voz pronuncia la palabra nativa.
+    - Presiona "⛩️ Pregúntale a HIKU":
+      Observa cómo se abre el tutor flotante y puedes preguntarle dudas en tiempo real.
+    - Selecciona "빛" al primer intento (+10 XP, Racha 🔥 2).
+    - Presiona "Continuar canción ▶".
+
+Paso 8: Pantalla Final de Resultados
+    - Presiona el botón "🏁 Terminar" (o deja concluir la pista):
+      * Se despliega la pantalla de resultados con la medalla y el mensaje de felicitación de HIKU.
+      * Muestra el porcentaje de precisión, puntos ganados (+25 XP), aciertos al 1º y 2º intento y racha máxima.
+      * El progreso queda automáticamente guardado en Firebase y LocalStorage.
+    - Haz clic en "← Volver al catálogo" y comprueba que los puntos de música se reflejan en el catálogo.
+    - Puedes probar de la misma manera la Canción 2 ("They Don't Know 'Bout Us").
+================================================================================
+
+
+

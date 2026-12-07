@@ -1,0 +1,759 @@
+/* ==========================================================================
+   HIKARI ACADEMY — Estilos de la Pantalla "Mi Progreso" (Fase 4)
+   ========================================================================== */
+
+/* ---------- Hero & Cabecera de Progreso ---------- */
+.ac-progress-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  background: var(--ac-bg-surface, #FFFFFF);
+  border: 1px solid var(--ac-border-subtle, #E4E4E7);
+  border-radius: var(--ac-radius, 20px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  padding: clamp(1.6rem, 4vw, 2.8rem);
+  margin-bottom: 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 900px) {
+  .ac-progress-hero {
+    grid-template-columns: 1.6fr 1fr;
+    align-items: center;
+  }
+}
+
+.ac-progress-hero-copy h1 {
+  font-family: var(--font-main, sans-serif);
+  font-size: clamp(1.8rem, 3.8vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0.5rem 0 1rem;
+  color: var(--ac-text-main, #1C1C1E);
+}
+
+.ac-progress-hero-copy h1 em {
+  font-style: normal;
+  color: var(--ac-red, #B91C1C);
+}
+
+/* Selector / Barra de pestañas por idioma */
+.ac-lang-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.ac-filter-tab {
+  font-family: var(--font-main, sans-serif);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.55rem 1.15rem;
+  border-radius: 9999px;
+  border: 1px solid var(--ac-border-subtle, #E4E4E7);
+  background: var(--ac-bg-surface, #FFFFFF);
+  color: var(--ac-text-secondary, #71717A);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ac-filter-tab:hover {
+  background: var(--ac-bg-subtle, #F4F4F5);
+  color: var(--ac-text-main, #1C1C1E);
+  transform: translateY(-1px);
+}
+
+.ac-filter-tab.is-active {
+  background: var(--ac-text-main, #1C1C1E);
+  border-color: var(--ac-text-main, #1C1C1E);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* Tarjeta radial de resumen global */
+.ac-progress-summary-card {
+  background: var(--ac-bg-subtle, #F4F4F5);
+  border: 1px solid var(--ac-border-subtle, #E4E4E7);
+  border-radius: 16px;
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.25rem;
+}
+
+.ac-summary-radial {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 5px solid var(--ac-red, #B91C1C);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(185, 28, 28, 0.12);
+}
+
+.ac-summary-percent {
+  font: 900 2rem var(--font-serif);
+  line-height: 1;
+  color: var(--ac-red);
+}
+
+.ac-summary-sub {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--ac-ink);
+  opacity: 0.75;
+  margin-top: 0.2rem;
+}
+
+.ac-summary-details {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(23, 17, 15, 0.1);
+}
+
+.ac-summary-details div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ac-summary-details strong {
+  font: 800 1.3rem var(--font-serif);
+  color: var(--ac-ink);
+}
+
+.ac-summary-details span {
+  font-size: 0.75rem;
+  color: #6c584c;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* ---------- Cuadrícula de KPIs ---------- */
+.ac-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.ac-kpi-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ac-kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07);
+}
+
+.ac-kpi-icon {
+  background: #f8fafc;
+  color: #ba1c1c;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+.ac-kpi-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.ac-kpi-val {
+  font-weight: 800;
+  font-size: 1.45rem;
+  color: #0f172a;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.ac-kpi-lbl {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+  margin-top: 0.2rem;
+}
+
+/* ---------- Sección de Cursos y Progreso ---------- */
+.ac-courses-progress-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 860px) {
+  .ac-courses-progress-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.ac-course-progress-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ac-course-progress-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+}
+
+.ac-course-progress-card--kr {
+  border-top: 4px solid #ba1c1c;
+}
+
+.ac-course-progress-card--jp {
+  border-top: 4px solid #0f172a;
+}
+
+.ac-cpc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.ac-cpc-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.ac-cpc-percent {
+  font: 900 1.5rem var(--font-serif);
+  color: var(--ac-ink);
+}
+
+/* Pastillas de estado */
+.ac-status-pill {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: 1px solid currentColor;
+}
+
+.ac-status-pill--completado {
+  background: rgba(46, 125, 50, 0.1);
+  color: #2e7d32;
+  border-color: #2e7d32;
+}
+
+.ac-status-pill--en_progreso {
+  background: rgba(179, 20, 27, 0.1);
+  color: var(--ac-red);
+  border-color: var(--ac-red);
+}
+
+.ac-status-pill--no_iniciado {
+  background: rgba(108, 88, 76, 0.1);
+  color: #6c584c;
+  border-color: #6c584c;
+}
+
+.ac-cpc-title {
+  font: 800 1.3rem var(--font-serif);
+  color: var(--ac-ink);
+  margin-bottom: 0.4rem;
+  line-height: 1.25;
+}
+
+.ac-cpc-desc {
+  font-size: 0.9rem;
+  color: #55453b;
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
+  flex-grow: 1;
+}
+
+/* Barra de progreso del curso */
+.ac-cpc-progress-track {
+  width: 100%;
+  height: 12px;
+  background: var(--ac-paper-2);
+  border-radius: 999px;
+  border: 1.5px solid var(--ac-ink);
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.ac-cpc-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #c43239, var(--ac-red));
+  border-radius: 999px;
+  transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ac-course-progress-card--jp .ac-cpc-progress-fill {
+  background: linear-gradient(90deg, #3d5a73, #1e293b);
+}
+
+/* Métricas del curso */
+.ac-cpc-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  padding: 0.75rem 0.5rem;
+  background: var(--ac-paper);
+  border-radius: 14px;
+  margin-bottom: 1.25rem;
+  text-align: center;
+}
+
+.ac-cpc-metrics div {
+  display: flex;
+  flex-direction: column;
+}
+
+.ac-cpc-metrics strong {
+  font: 800 1.15rem var(--font-serif);
+  color: var(--ac-ink);
+}
+
+.ac-cpc-metrics span {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #6c584c;
+}
+
+/* Metadatos de última actividad */
+.ac-cpc-footer-meta {
+  padding: 0.85rem 1rem;
+  background: #fdfbf7;
+  border: 1px dashed rgba(23, 17, 15, 0.25);
+  border-radius: 12px;
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.85rem;
+}
+
+.ac-cpc-meta-label {
+  font-size: 0.75rem;
+  color: #7d6b60;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.ac-cpc-meta-lesson {
+  color: var(--ac-ink);
+  font-size: 0.95rem;
+}
+
+.ac-cpc-meta-date {
+  font-size: 0.78rem;
+  color: #8c7667;
+}
+
+/* Botones de acción del curso */
+.ac-cpc-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.ac-cpc-actions .ac-btn {
+  flex: 1;
+  text-align: center;
+  justify-content: center;
+}
+
+/* Historial de actividades desplegado */
+.ac-cpc-activities-list {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(23, 17, 15, 0.12);
+}
+
+.ac-cpc-activities-list h4 {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: #55453b;
+  margin-bottom: 0.6rem;
+}
+
+.ac-cpc-activities-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ac-cpc-activities-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--ac-paper);
+  border-radius: 10px;
+  font-size: 0.82rem;
+}
+
+.ac-act-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.ac-act-name {
+  font-weight: 700;
+  color: var(--ac-ink);
+}
+
+.ac-act-date {
+  font-size: 0.75rem;
+  color: #7d6b60;
+}
+
+.ac-act-score {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ac-score-tag {
+  background: rgba(46, 125, 50, 0.12);
+  color: #1b5e20;
+  font-weight: 800;
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+}
+
+.ac-tries-tag {
+  background: rgba(0,0,0,0.06);
+  color: #55453b;
+  font-weight: 600;
+  padding: 0.15rem 0.45rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+}
+
+/* ---------- Centro de Bonificación XP & Descuentos en Tienda ---------- */
+.ac-bonus-hub {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: clamp(1.3rem, 3.5vw, 2.2rem);
+  margin: 0 0 2.5rem;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.ac-bonus-hub-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.ac-bonus-hub-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #b45309;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+
+.ac-bonus-hub-head h2 {
+  font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+  font-weight: 900;
+  color: #0f172a;
+  margin: 0 0 0.35rem;
+  letter-spacing: -0.02em;
+}
+
+.ac-bonus-hub-desc {
+  font-size: 0.92rem;
+  color: #475569;
+  margin: 0;
+  max-width: 620px;
+  line-height: 1.5;
+}
+
+.ac-bonus-xp-wallet {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border: 1px solid #fcd34d;
+  border-radius: 16px;
+  padding: 1rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+  min-width: 220px;
+}
+
+.ac-wallet-lbl {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #92400e;
+}
+
+.ac-wallet-val {
+  font-size: 1.9rem;
+  font-weight: 900;
+  color: #b45309;
+  line-height: 1.1;
+}
+
+.ac-wallet-splits {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #78350f;
+  margin-top: 0.2rem;
+}
+
+.ac-bonus-goal-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ac-bonus-goal-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  color: #334155;
+}
+
+.ac-bonus-goal-track {
+  height: 10px;
+  background: #f1f5f9;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.ac-bonus-goal-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #d97706, #ba1c1c);
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+
+.ac-bonus-toast {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.ac-reward-tiers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 1rem;
+}
+
+.ac-reward-tier-card {
+  border-radius: 16px;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border: 1px solid #e2e8f0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ac-reward-tier-card.is-unlocked {
+  background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%);
+  border-color: #fcd34d;
+  box-shadow: 0 8px 20px rgba(217, 119, 6, 0.1);
+}
+
+.ac-reward-tier-card.is-locked {
+  background: #f8fafc;
+  opacity: 0.88;
+}
+
+.ac-tier-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ac-tier-level-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
+}
+
+.ac-tier-xp-req {
+  font-size: 0.74rem;
+  font-weight: 800;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+.ac-tier-discount {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #ba1c1c;
+  line-height: 1.1;
+}
+
+.ac-tier-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+}
+
+.ac-tier-desc {
+  font-size: 0.82rem;
+  color: #475569;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.ac-tier-footer {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.ac-tier-code-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border: 1px dashed #d97706;
+  border-radius: 8px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.78rem;
+  color: #78350f;
+}
+
+.ac-tier-code-box code {
+  font-weight: 900;
+  color: #b45309;
+  font-size: 0.84rem;
+}
+
+.ac-tier-use-btn {
+  width: 100%;
+  background: #ba1c1c;
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.18s ease;
+}
+
+.ac-tier-use-btn:hover {
+  background: #991b1b;
+}
+
+.ac-tier-locked-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: #e2e8f0;
+  color: #475569;
+  border-radius: 999px;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (max-width: 680px) {
+  .ac-bonus-xp-wallet {
+    width: 100%;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 540px) {
+  .ac-filter-tab {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 0.5rem 0.85rem;
+  }
+
+  .ac-cpc-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ac-cpc-actions .ac-btn,
+  .ac-cpc-actions .ac-nav-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .ac-cpc-metrics strong {
+    font-size: 1rem;
+  }
+
+  .ac-cpc-metrics span {
+    font-size: 0.64rem;
+  }
+}

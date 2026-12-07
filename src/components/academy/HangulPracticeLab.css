@@ -1,0 +1,471 @@
+/* =============================================================================
+   HIKARI ACADEMY — CUADERNO INTERACTIVO DE ESCRITURA HANGUL
+   ============================================================================= */
+
+.hpl-section {
+  margin-top: 1.6rem;
+}
+
+.hpl-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.hpl-pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  background: #ba1c1c;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgba(186, 28, 28, 0.22);
+  transition: background 0.18s ease, transform 0.15s ease;
+  white-space: nowrap;
+}
+
+.hpl-pdf-btn:hover {
+  background: #991b1b;
+  transform: translateY(-1px);
+}
+
+.hpl-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #ba1c1c;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.hpl-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 0.85rem;
+}
+
+.hpl-tab-btn {
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  font-family: inherit;
+}
+
+.hpl-tab-btn:hover {
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+.hpl-tab-btn.active {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+.hpl-chars-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.25rem;
+}
+
+.hpl-char-chip {
+  min-width: 42px;
+  height: 42px;
+  padding: 0 0.65rem;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 1.15rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.16s ease;
+}
+
+.hpl-char-chip:hover {
+  border-color: #ba1c1c;
+  color: #ba1c1c;
+}
+
+.hpl-char-chip.active {
+  background: #ba1c1c;
+  color: #ffffff;
+  border-color: #ba1c1c;
+  box-shadow: 0 4px 12px rgba(186, 28, 28, 0.25);
+}
+
+.hpl-workspace {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 1.35rem;
+  align-items: stretch;
+}
+
+.hpl-info-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.hpl-info-top {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.hpl-big-glyph {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  display: grid;
+  place-items: center;
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: #ba1c1c;
+  flex-shrink: 0;
+}
+
+.hpl-info-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.hpl-char-name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 0.25rem;
+}
+
+.hpl-pos-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #475569;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+}
+
+.hpl-speak-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  cursor: pointer;
+  font-size: 1.1rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: all 0.18s ease;
+}
+
+.hpl-speak-btn:hover,
+.hpl-speak-btn.is-playing {
+  background: #ba1c1c;
+  border-color: #ba1c1c;
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.hpl-rules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.65rem;
+}
+
+.hpl-rule-box {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0.65rem 0.85rem;
+}
+
+.hpl-rule-lbl {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+  margin-bottom: 0.25rem;
+}
+
+.hpl-rule-box strong {
+  font-size: 0.86rem;
+  color: #0f172a;
+}
+
+.hpl-stroke-guide {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 12px;
+  padding: 0.7rem 0.9rem;
+}
+
+.hpl-stroke-guide p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #78350f;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.hpl-words-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.hpl-words-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.hpl-word-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  padding: 0.35rem 0.55rem;
+  transition: border-color 0.16s;
+}
+
+.hpl-word-row.is-selected {
+  border-color: #ba1c1c;
+  background: #fff5f5;
+}
+
+.hpl-word-select-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  padding: 0.25rem 0.35rem;
+  font-family: inherit;
+  flex-wrap: wrap;
+}
+
+.hpl-word-kr {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #ba1c1c;
+}
+
+.hpl-word-roman {
+  font-size: 0.8rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.hpl-word-meaning {
+  font-size: 0.84rem;
+  color: #0f172a;
+  font-weight: 700;
+  margin-left: auto;
+}
+
+.hpl-word-audio {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.hpl-word-audio:hover {
+  background: #ba1c1c;
+  color: #ffffff;
+  border-color: #ba1c1c;
+}
+
+/* Pizarrón de Caligrafía */
+.hpl-board-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.hpl-board-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.hpl-mode-pills {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.hpl-mode-btn {
+  padding: 0.32rem 0.72rem;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.hpl-mode-btn.active {
+  background: #ba1c1c;
+  color: #ffffff;
+  border-color: #ba1c1c;
+}
+
+.hpl-board-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.hpl-tool-btn {
+  padding: 0.32rem 0.72rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.hpl-tool-btn:hover {
+  background: #f1f5f9;
+}
+
+.hpl-canvas-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 560 / 340;
+  background: #f8fafc;
+  border: 2px dashed #cbd5e1;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hpl-grid-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hpl-grid-v {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: 1px dashed rgba(148, 163, 184, 0.45);
+}
+
+.hpl-grid-h {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 1px dashed rgba(148, 163, 184, 0.45);
+}
+
+.hpl-trace-watermark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(7rem, 16vw, 11.5rem);
+  font-weight: 900;
+  color: rgba(148, 163, 184, 0.32);
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+}
+
+.hpl-trace-watermark.is-word {
+  font-size: clamp(3.6rem, 9vw, 6.2rem);
+}
+
+.hpl-canvas {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+  display: block;
+}
+
+.hpl-board-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #64748b;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .hpl-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .hpl-info-card,
+  .hpl-board-card {
+    padding: 0.95rem;
+  }
+  .hpl-char-chip {
+    min-width: 38px;
+    height: 38px;
+    font-size: 1.05rem;
+  }
+}

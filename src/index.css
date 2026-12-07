@@ -1,0 +1,152 @@
+/* ==========================================================================
+   HIKARI (光 · 히카리) - DESIGN SYSTEM
+   Palette:
+   - Crimson / Bengara: #8b0101
+   - Washi Beige / Ivory: #f5f5dc
+   - Sumi Lacquer Black: #000000
+   - Bamboo Taupe / Sand: #cdb7a0
+   ========================================================================== */
+
+:root {
+  --hikari-crimson: #8b0101;
+  --hikari-crimson-hover: #aa0505;
+  --hikari-crimson-dark: #580000;
+  --hikari-crimson-glow: rgba(139, 1, 1, 0.45);
+  --hikari-crimson-subtle: rgba(139, 1, 1, 0.12);
+
+  --hikari-ivory: #f5f5dc;
+  --hikari-ivory-80: rgba(245, 245, 220, 0.85);
+  --hikari-ivory-60: rgba(245, 245, 220, 0.6);
+  --hikari-ivory-20: rgba(245, 245, 220, 0.2);
+  --hikari-ivory-10: rgba(245, 245, 220, 0.08);
+
+  --hikari-taupe: #cdb7a0;
+  --hikari-taupe-hover: #dfcebc;
+  --hikari-taupe-dim: rgba(205, 183, 160, 0.35);
+  --hikari-taupe-subtle: rgba(205, 183, 160, 0.12);
+
+  --hikari-black: #000000;
+  --hikari-sumi-bg: #090707;
+  --hikari-card-bg: rgba(17, 13, 13, 0.82);
+  --hikari-card-border: rgba(205, 183, 160, 0.22);
+
+  --font-main: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-serif: 'Noto Serif JP', serif;
+  --font-asian: 'Noto Sans KR', 'Noto Serif JP', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--hikari-sumi-bg);
+  color: var(--hikari-ivory);
+  font-family: var(--font-main);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+button,
+[role="button"],
+a {
+  touch-action: manipulation;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--hikari-sumi-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--hikari-taupe-dim);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--hikari-crimson);
+}
+
+/* Asian decorative background pattern */
+.asian-pattern-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: 
+    radial-gradient(circle at 50% 20%, rgba(139, 1, 1, 0.22) 0%, transparent 60%),
+    radial-gradient(circle at 85% 80%, rgba(205, 183, 160, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 15% 85%, rgba(139, 1, 1, 0.12) 0%, transparent 50%);
+}
+
+.asian-pattern-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.04;
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, var(--hikari-ivory) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--hikari-ivory) 1px, transparent 1px);
+}
+
+/* Asian Hanko / Stamp Seal */
+.hanko-stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--hikari-crimson);
+  color: var(--hikari-crimson);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-family: var(--font-serif);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  background: rgba(139, 1, 1, 0.08);
+  box-shadow: 0 0 10px rgba(139, 1, 1, 0.2);
+  user-select: none;
+}
+
+/* Subtle glow keyframes */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 25px rgba(139, 1, 1, 0.25), inset 0 0 15px rgba(205, 183, 160, 0.05);
+  }
+  50% {
+    box-shadow: 0 0 45px rgba(139, 1, 1, 0.45), inset 0 0 20px rgba(205, 183, 160, 0.1);
+  }
+}
+
+@keyframes waveSignal {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.95);
+    opacity: 0.6;
+  }
+}

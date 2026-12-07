@@ -1,0 +1,975 @@
+/* =============================================================================
+   HIKARI INTERACTIVE PAYMENT CARD - ESTILO FORMAL & EJECUTIVO
+   ============================================================================= */
+
+.hik-card-viewport {
+  width: 100%;
+  max-width: 380px;
+  height: 230px;
+  perspective: 1200px;
+  margin: 0 auto;
+}
+
+.hik-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.25, 1, 0.35, 1);
+  border-radius: 16px;
+  box-shadow: 0 16px 36px -10px rgba(10, 16, 26, 0.28),
+              0 0 1px 1px rgba(255, 255, 255, 0.5) inset;
+}
+
+.hik-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+/* =============================================================================
+   CARAS DE LA TARJETA
+   ============================================================================= */
+.hik-card-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* =============================================================================
+   CARA FRONTAL: Acabado Platino / Titanio con micropatrones
+   ============================================================================= */
+.hik-card-front {
+  padding: 1.4rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #1b212c 0%, #252e3d 45%, #181d26 100%);
+  color: #f1f4f9;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Gradientes sutiles según la marca */
+.hik-card-front.brand-visa {
+  background: linear-gradient(135deg, #162438 0%, #203550 50%, #152233 100%);
+}
+.hik-card-front.brand-mastercard {
+  background: linear-gradient(135deg, #241c19 0%, #362923 50%, #1e1714 100%);
+}
+.hik-card-front.brand-amex {
+  background: linear-gradient(135deg, #12272a 0%, #1d3b3f 50%, #122527 100%);
+}
+.hik-card-front.brand-hikari {
+  background: linear-gradient(135deg, #6e0308 0%, #a51118 48%, #470205 100%);
+  border: 1px solid rgba(255, 215, 160, 0.32);
+}
+.hik-card-back.brand-hikari-back {
+  background: linear-gradient(135deg, #520206 0%, #7d0a10 50%, #3b0104 100%);
+}
+.hik-card-number.is-hikari-code {
+  font-size: 1.08rem;
+  letter-spacing: 0.08em;
+}
+.formal-brand-text.brand-hikari-tag {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #fde68a;
+}
+
+/* Reflejo metálico */
+.hik-card-metallic-sheen {
+  position: absolute;
+  top: -80%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle at 40% 40%,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0) 50%
+  );
+  pointer-events: none;
+}
+
+.hik-card-fine-lines {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 4px,
+    rgba(255, 255, 255, 0.015) 4px,
+    rgba(255, 255, 255, 0.015) 5px
+  );
+  pointer-events: none;
+}
+
+/* Fila Superior */
+.hik-card-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+}
+
+.hik-card-chip-group {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+/* Chip EMV Formal */
+.hik-card-chip {
+  width: 44px;
+  height: 32px;
+  background: linear-gradient(135deg, #d3b369 0%, #f6e6b4 50%, #c49e50 100%);
+  border-radius: 5px;
+  border: 1px solid #9c7b30;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+.hik-chip-cut {
+  position: absolute;
+  border: 1px solid rgba(110, 80, 15, 0.45);
+}
+.hik-chip-cut.c1 { top: 0; bottom: 0; left: 33%; width: 0; }
+.hik-chip-cut.c2 { top: 0; bottom: 0; right: 33%; width: 0; }
+.hik-chip-cut.c3 { left: 0; right: 0; top: 50%; height: 0; }
+.hik-chip-cut.c4 { top: 25%; bottom: 25%; left: 25%; right: 25%; border-radius: 3px; }
+
+.hik-card-contactless {
+  width: 20px;
+  height: 20px;
+  color: rgba(240, 244, 252, 0.7);
+  transform: rotate(90deg);
+}
+
+.hik-card-header-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.hik-card-classification {
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #c9d5e7;
+  text-transform: uppercase;
+}
+
+.hik-card-institution {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 0.15rem;
+}
+
+/* Número de Tarjeta */
+.hik-card-number {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 2.8px;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  position: relative;
+  z-index: 2;
+  margin: 0.5rem 0;
+  white-space: nowrap;
+}
+
+/* Fila Inferior */
+.hik-card-bottom-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  position: relative;
+  z-index: 2;
+}
+
+.hik-card-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.hik-card-label {
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: rgba(200, 215, 235, 0.65);
+  margin-bottom: 0.2rem;
+  text-transform: uppercase;
+}
+
+.hik-card-val {
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #f7f9fd;
+}
+
+.hik-card-val.cardholder-text {
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Brand Box */
+.hik-card-brand-box {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.formal-brand-text {
+  font-weight: 900;
+  font-style: italic;
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+}
+
+.formal-brand-text.brand-visa {
+  color: #3b82f6;
+  font-family: "Arial Black", Arial, sans-serif;
+  letter-spacing: -0.5px;
+}
+
+.formal-brand-text.brand-amex {
+  color: #38bdf8;
+  font-family: Impact, sans-serif;
+  letter-spacing: 1.5px;
+  font-size: 1.25rem;
+}
+
+.formal-mc-badge {
+  display: flex;
+  position: relative;
+  width: 42px;
+  height: 25px;
+}
+.mc-shape {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  position: absolute;
+}
+.mc-shape-red {
+  background: #ea001b;
+  left: 0;
+  opacity: 0.95;
+}
+.mc-shape-orange {
+  background: #f79e1b;
+  right: 0;
+  opacity: 0.92;
+  mix-blend-mode: hard-light;
+}
+
+.formal-generic-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* =============================================================================
+   CARA POSTERIOR (BACK)
+   ============================================================================= */
+.hik-card-back {
+  background: linear-gradient(135deg, #181d26 0%, #202733 50%, #151922 100%);
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 1.4rem 0 1.2rem;
+}
+
+.hik-card-black-stripe {
+  width: 100%;
+  height: 42px;
+  background: #090c10;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5) inset;
+}
+
+.hik-card-security-strip-wrap {
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.hik-card-security-strip {
+  flex: 1;
+  height: 34px;
+  background: #ffffff;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  padding: 0 0.6rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.security-hash-pattern {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    #ffffff,
+    #ffffff 5px,
+    #eef2f7 5px,
+    #eef2f7 10px
+  );
+}
+
+.security-authorized-caption {
+  position: relative;
+  z-index: 1;
+  font-size: 0.42rem;
+  letter-spacing: 1px;
+  font-weight: 700;
+  color: #718096;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.hik-card-cvc-panel {
+  width: 58px;
+  height: 34px;
+  background: #ffffff;
+  border: 1px solid #1a202c;
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.cvc-subheading {
+  font-size: 0.48rem;
+  font-weight: 800;
+  color: #718096;
+  line-height: 1;
+}
+
+.cvc-digits {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #1a202c;
+  letter-spacing: 1px;
+}
+
+.hik-card-back-footer {
+  padding: 0 1.5rem;
+}
+
+.hik-card-legal-note {
+  font-size: 0.55rem;
+  line-height: 1.35;
+  color: #7a889b;
+  margin: 0 0 0.5rem;
+}
+
+.hik-card-back-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hik-card-back-seal {
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+}
+
+.hik-card-back-indicator {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #94a3b8;
+}
+
+/* =============================================================================
+   PANEL FORMAL DE PAGO CON TARJETA
+   ============================================================================= */
+.hik-payment-panel {
+  display: grid;
+  grid-template-columns: 370px 1fr;
+  gap: 2rem;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #e2e6ec;
+  border-radius: 12px;
+  padding: 1.8rem;
+  margin-top: 1.2rem;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+}
+
+.hik-card-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.hik-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.hik-field-group label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #4a5568;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.hik-input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.hik-input-icon {
+  position: absolute;
+  left: 0.95rem;
+  color: #718096;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+}
+
+.hik-input-badge {
+  position: absolute;
+  right: 0.95rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #4a5568;
+  pointer-events: none;
+}
+
+.hik-card-fields .st-input {
+  width: 100%;
+  padding-left: 2.7rem;
+  border-color: #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.hik-card-fields .st-input:focus {
+  border-color: #1a1615;
+  box-shadow: 0 0 0 3px rgba(26, 22, 21, 0.08);
+}
+
+.hik-card-fields-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.hik-card-secure-notice {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.74rem;
+  color: #64748b;
+  font-weight: 600;
+  margin-top: 0.2rem;
+}
+
+.hik-card-secure-notice svg {
+  color: #16a34a;
+  flex-shrink: 0;
+}
+
+/* =============================================================================
+   PANEL FORMAL DE PAGO CON TARJETA HIKARI
+   ============================================================================= */
+.hik-giftcard-panel {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 2rem;
+  align-items: center;
+  background: #faf8f5;
+  border: 1px solid #ebdccc;
+  border-radius: 12px;
+  padding: 1.8rem;
+  margin-top: 1.2rem;
+  box-shadow: 0 4px 18px rgba(139, 1, 1, 0.04);
+}
+
+.hik-giftcard-preview-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.hik-giftcard-image-wrap {
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px -6px rgba(139, 1, 1, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.hik-giftcard-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hik-giftcard-status-badge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.8rem;
+  background: #ffffff;
+  border: 1px solid #ebdccc;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #7b2424;
+}
+
+.hik-giftcard-balance-summary {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.hik-balance-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: #475569;
+}
+
+.hik-balance-row.is-total {
+  border-top: 1px dashed #cbd5e1;
+  padding-top: 0.4rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.hik-balance-tag-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #16a34a;
+  margin-top: 0.2rem;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hik-payment-panel,
+  .hik-giftcard-panel {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1.2rem;
+  }
+  .hik-card-viewport {
+    max-width: 330px;
+    height: 200px;
+  }
+  .hik-card-front {
+    padding: 1.1rem 1.3rem;
+  }
+  .hik-card-number {
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+  }
+}
+
+@media (max-width: 420px) {
+  .hik-payment-panel,
+  .hik-giftcard-panel {
+    padding: 0.9rem;
+    border-radius: 12px;
+  }
+  .hik-card-viewport {
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.586 / 1;
+    margin: 0 auto;
+  }
+  .hik-card-face {
+    padding: 0.9rem 1rem;
+    border-radius: 12px;
+  }
+  .hik-card-chip {
+    width: 36px;
+    height: 26px;
+  }
+  .hik-card-number {
+    font-size: 0.95rem;
+    letter-spacing: 1.5px;
+    margin: 0.6rem 0;
+  }
+  .hik-card-holder-name {
+    font-size: 0.72rem;
+    max-width: 120px;
+  }
+  .hik-card-expiry-val {
+    font-size: 0.72rem;
+  }
+  .hik-form-row {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+  .hik-payment-methods {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =============================================================================
+   PANELES INTERACTIVOS DE PAYPAL Y OXXO PAY
+   ============================================================================= */
+.hik-alt-payment-panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-top: 1.2rem;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.hik-alt-payment-panel.is-paypal {
+  border-color: #dbeafe;
+  background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+}
+
+.hik-alt-payment-panel.is-oxxo {
+  border-color: #fde68a;
+  background: linear-gradient(180deg, #fffdf5 0%, #ffffff 100%);
+}
+
+.hik-alt-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.hik-alt-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.hik-alt-brand > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.hik-alt-brand strong {
+  font-size: 0.92rem;
+  color: #0f172a;
+}
+
+.hik-alt-brand span {
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+.hik-paypal-badge {
+  background: #003087;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 0.4px;
+  padding: 0.42rem 0.78rem;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.hik-oxxo-badge {
+  background: #cc0000;
+  color: #ffcc00;
+  font-weight: 900;
+  font-size: 0.78rem;
+  letter-spacing: 0.8px;
+  padding: 0.42rem 0.78rem;
+  border-radius: 8px;
+  border: 1px solid #990000;
+  flex-shrink: 0;
+}
+
+.hik-alt-amount {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.hik-oxxo-validity {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #92400e;
+  background: #fef3c7;
+  border: 1px solid #fde68a;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+}
+
+.hik-paypal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.hik-paypal-body .st-input {
+  width: 100%;
+  padding-left: 2.7rem;
+  border-color: #cbd5e1;
+  border-radius: 8px;
+}
+
+.hik-paypal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.hik-paypal-connect-btn {
+  background: #0070ba;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.72rem 1.3rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.hik-paypal-connect-btn:hover:not(:disabled) {
+  background: #005ea6;
+  transform: translateY(-1px);
+}
+
+.hik-paypal-connect-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.hik-paypal-authorized-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.hik-paypal-auth-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+}
+
+.hik-paypal-auth-status {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.hik-paypal-auth-status > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.hik-paypal-auth-status strong {
+  font-size: 0.84rem;
+  color: #166534;
+}
+
+.hik-paypal-auth-status span {
+  font-size: 0.78rem;
+  color: #15803d;
+}
+
+.hik-link-btn {
+  background: none;
+  border: none;
+  color: #0f172a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0.2rem 0.35rem;
+}
+
+.hik-oxxo-voucher {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 1.2rem;
+  align-items: stretch;
+}
+
+.hik-oxxo-amount-box {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3rem;
+}
+
+.hik-oxxo-amount-box span {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  color: #64748b;
+}
+
+.hik-oxxo-amount-box strong {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.hik-oxxo-amount-box small {
+  font-size: 0.74rem;
+  color: #64748b;
+}
+
+.hik-oxxo-ref-box {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.hik-oxxo-ref-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  color: #64748b;
+}
+
+.hik-oxxo-ref-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.hik-oxxo-ref-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  color: #0f172a;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 6px;
+  padding: 0.4rem 0.75rem;
+}
+
+.hik-oxxo-ref-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hik-oxxo-copy-btn {
+  background: #0f172a;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.hik-oxxo-copy-btn:hover {
+  background: #1e293b;
+}
+
+.hik-oxxo-barcode {
+  width: 100%;
+  height: 44px;
+  background: #ffffff;
+  padding-top: 0.25rem;
+}
+
+.hik-oxxo-barcode svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hik-oxxo-steps {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  color: #475569;
+  line-height: 1.45;
+}
+
+@media (max-width: 720px) {
+  .hik-oxxo-voucher {
+    grid-template-columns: 1fr;
+  }
+  .hik-alt-payment-panel {
+    padding: 1.1rem;
+  }
+  .hik-paypal-connect-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
